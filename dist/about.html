@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서비스 소개 및 계산 규칙 | OntoCalc &amp; Check</title>
+  <meta name="description" content="OntoCalc &amp; Check의 규칙 기반 계산 방식과 데이터 검증 원칙을 안내합니다.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">Onto<span>Calc</span> &amp; Check</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="index.html">가전 3년 TCO 비교</a>
+      <a href="calc/jeonse-wolse.html">전월세 전환 계산기</a>
+      <a href="about.html">계산 규칙 안내</a>
+      <a href="disclaimer.html">면책·제휴 고지</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <h1>서비스 소개 및 계산 규칙</h1>
+  <p>OntoCalc &amp; Check는 소비자가 가전제품 유지비와 주거 전환 비용을 과장된 광고 문구 없이 숫자로 비교할 수 있도록 만든 정적 계산기입니다.</p>
+</section>
+<section class="card">
+  <h2>핵심 설계 원칙</h2>
+  <ul>
+    <li><strong>결정론적 공식 공개</strong>: 전기요금은 한국전력공사 주택용 저압 단가(https://online.kepco.co.kr/PRM004D00)에 기후환경요금·연료비조정요금·부가세 10%·전력산업기반기금 3.7%를 동일하게 반영합니다.</li>
+    <li><strong>24시간 가격 신선도 통제</strong>: 가격 확인 시각이 24시간을 초과한 항목은 부정확한 정보 노출을 막기 위해 자동으로 숨김 처리합니다.</li>
+    <li><strong>법정 전환율 상한 검증</strong>: 전월세 계산기는 주택임대차보호법 기준(https://www.law.go.kr/법령/주택임대차보호법)을 따릅니다.</li>
+    <li><strong>외부 스크립트 비사용</strong>: 모든 계산은 사용자 브라우저 내부에서 오프라인으로 즉시 실행됩니다.</li>
+  </ul>
+  <p class="meta-line">규칙 버전: 2026.12.1 · 최종 확인일: 2026-12-11</p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>OntoCalc &amp; Check</strong> · OntoCalc &amp; Check 운영팀<br>
+      외부 추적 스크립트·광고 CDN 없이 공개 규칙만으로 브라우저에서 계산합니다.
+    </div>
+    <div class="footer-links">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="disclaimer.html">면책 고지</a>
+      <a href="contact.html">문의</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/calc.js"></script>
+</body>
+</html>

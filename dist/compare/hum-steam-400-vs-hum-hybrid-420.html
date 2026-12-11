@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스테인리스 가열식 가습기 4.0L (표준 스펙 A) vs 저전력 복합식 가습기 4.2L (표준 스펙 D) 전기요금·3년 TCO 비교 | OntoCalc &amp; Check</title>
+  <meta name="description" content="가열식과 복합식(가열+초음파)의 월 전기요금, 연간 유지비, 3년 TCO 및 손익분기 개월 수를 공개 규칙으로 비교합니다.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">Onto<span>Calc</span> &amp; Check</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html">가전 3년 TCO 비교</a>
+      <a href="../calc/jeonse-wolse.html">전월세 전환 계산기</a>
+      <a href="../about.html">계산 규칙 안내</a>
+      <a href="../disclaimer.html">면책·제휴 고지</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <div class="meta-line"><a href="../index.html">홈</a> &gt; 가습기 1:1 3년 TCO 비교</div>
+  <h1>스테인리스 가열식 가습기 4.0L (표준 스펙 A) vs 저전력 복합식 가습기 4.2L (표준 스펙 D)</h1>
+  <p>동일 사용 조건(일 8시간 · 월 30일 · 연간 5개월 가동)으로 월 전기요금, 연간 유지비, 3년 총소유비용(TCO)과 손익분기 개월 수를 비교합니다.</p>
+  <div class="badge-row">
+    <span class="badge">카테고리: 가습기</span>
+    <span class="badge">규칙 버전: 2026.12.1</span>
+    <span class="badge badge-green">기준 확인일: 2026-12-11</span>
+  </div>
+</section>
+
+<section class="kpi-grid" aria-label="핵심 비교 요약">
+  <div class="kpi-box">
+    <div class="kpi-label">월 전기요금 차이</div>
+    <div class="kpi-value" id="kpi-monthly-diff">15,284원</div>
+    <div class="kpi-sub">동일 가동시간 기준</div>
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-label">3년 총비용 차이</div>
+    <div class="kpi-value" id="kpi-3yr-diff">215,260원</div>
+    <div class="kpi-sub">전기+필터+기기(유효 시)</div>
+  </div>
+  <div class="kpi-box">
+    <div class="kpi-label">초기 가격차 회수 손익분기</div>
+    <div class="kpi-value" id="kpi-breakeven">회수 불필요</div>
+    <div class="kpi-sub">연간 5가동개월 기준</div>
+  </div>
+</section>
+
+<div class="alert-box alert-green" id="breakeven-summary">저전력 복합식 가습기 4.2L (표준 스펙 D)이(가) 초기 가격과 연간 유지비 모두 같거나 낮아 별도 손익분기 기간 없이 비용 측면에서 유리합니다.</div>
+
+<h2 class="section-title">1. 핵심 스펙 및 3년 TCO 비교표</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>비교 항목</th>
+        <th>스테인리스 가열식 가습기 4.0L (표준 스펙 A)</th>
+        <th>저전력 복합식 가습기 4.2L (표준 스펙 D)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>구동 방식</td>
+        <td>가열식</td>
+        <td>복합식(가열+초음파)</td>
+      </tr>
+      <tr>
+        <td>정격 소비전력</td>
+        <td>380W</td>
+        <td>135W</td>
+      </tr>
+      <tr>
+        <td>기준 소음 / 용량·면적</td>
+        <td>34dB · 수조 4.0L / 권장 30㎡</td>
+        <td>31dB · 수조 4.2L / 권장 33㎡</td>
+      </tr>
+      <tr>
+        <td>기준 기기 가격 (24시간 검증)</td>
+        <td><span data-product-price="hum-steam-400" data-price-rendered="true">159,000원</span><div class="meta-line">조회 시각: 2026-12-11 09:00 (KST)</div></td>
+        <td><span data-product-price="hum-hybrid-420" data-price-rendered="true">119,000원</span><div class="meta-line">조회 시각: 2026-12-11 09:00 (KST)</div></td>
+      </tr>
+      <tr>
+        <td>월 추정 전력량 (kWh)</td>
+        <td id="a-monthly-kwh">91.20 kWh</td>
+        <td id="b-monthly-kwh">32.40 kWh</td>
+      </tr>
+      <tr>
+        <td>월 추정 전기요금</td>
+        <td id="a-monthly-elec"><strong>23,705원</strong></td>
+        <td id="b-monthly-elec"><strong>8,421원</strong></td>
+      </tr>
+      <tr>
+        <td>연간 필터·소모품비</td>
+        <td>0원</td>
+        <td>18,000원</td>
+      </tr>
+      <tr>
+        <td>연간 총 유지비 (전기 5개월+필터)</td>
+        <td id="a-annual-run">118,525원</td>
+        <td id="b-annual-run">60,105원</td>
+      </tr>
+      <tr>
+        <td>3년 누적 유지비 (기기 제외)</td>
+        <td id="a-run-3yr">355,575원</td>
+        <td id="b-run-3yr">180,315원</td>
+      </tr>
+      <tr>
+        <td><strong>3년 총소유비용 (TCO)</strong></td>
+        <td id="a-tco-3yr"><strong>514,575원</strong></td>
+        <td id="b-tco-3yr"><strong>299,315원</strong></td>
+      </tr>
+      <tr>
+        <td>온톨로지 가성비 점수 (100점 만점)</td>
+        <td id="a-score"><strong>42.4점</strong></td>
+        <td id="b-score"><strong>70.8점</strong></td>
+      </tr>
+      <tr>
+        <td>현재가 확인</td>
+        <td><button type="button" class="btn-disabled" disabled>제휴 링크 승인 대기 중 (비활성)</button></td>
+        <td><button type="button" class="btn-disabled" disabled>제휴 링크 승인 대기 중 (비활성)</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<section class="calc-panel" aria-label="실시간 전기요금 및 TCO 재계산기">
+  <h2>2. 우리 집 사용 패턴 실시간 계산기</h2>
+  <p class="meta-line">슬라이더와 전기 단가를 변경하면 Python 규칙 엔진과 동일한 공식으로 즉시 재계산됩니다.</p>
+  <div class="control-grid">
+    <div class="field">
+      <label for="input-daily-hours">하루 사용시간: <span id="val-daily-hours">8시간</span></label>
+      <input type="range" id="input-daily-hours" min="1" max="24" step="1" value="8">
+      <span class="field-hint">1시간 ~ 24시간 조절</span>
+    </div>
+    <div class="field">
+      <label for="input-days-month">월 사용일수: <span id="val-days-month">30일</span></label>
+      <input type="range" id="input-days-month" min="1" max="31" step="1" value="30">
+      <span class="field-hint">1일 ~ 31일 조절</span>
+    </div>
+    <div class="field">
+      <label for="input-marginal-rate">주택용 전력 한계단가 (원/kWh)</label>
+      <select id="input-marginal-rate">
+        <option value="120.0">1단계 (200kWh 이하 · 120.0원)</option>
+        <option value="214.6" selected>2단계 (201~400kWh · 214.6원, 기본)</option>
+        <option value="307.3">3단계 (400kWh 초과 · 307.3원)</option>
+      </select>
+      <span class="field-hint">기후환경·연료비조정·부가세 10%·기금 3.7% 자동 가산</span>
+    </div>
+  </div>
+</section>
+
+<h2 class="section-title">3. 방식별 차이점 및 실사용 분석</h2>
+<div class="card">
+  <p><strong>전력 소비 구조:</strong> 소비전력 차이는 245W입니다. 저전력 복합식 가습기 4.2L (표준 스펙 D)(135W)이 스테인리스 가열식 가습기 4.0L (표준 스펙 A)(380W)보다 전력 부담이 낮아 하루 8시간 기준 월 전기요금 격차가 15,284원 발생합니다.</p>
+  <p><strong>소음 및 공간 적합성:</strong> 기준 소음은 저전력 복합식 가습기 4.2L (표준 스펙 D)(31dB)이 스테인리스 가열식 가습기 4.0L (표준 스펙 A)(34dB)보다 3dB 더 조용합니다. 침실·서재처럼 정숙성이 중요한 공간에서는 복합식(가열+초음파) 방식이 유리합니다.</p>
+  <p><strong>소모품 유지 구조:</strong> 연간 필터·소모품 비용은 스테인리스 가열식 가습기 4.0L (표준 스펙 A)(0원)이 저전력 복합식 가습기 4.2L (표준 스펙 D)(18,000원) 대비 연 18,000원 적습니다. 3년 누적 소모품 격차는 54,000원입니다.</p>
+</div>
+
+<h2 class="section-title">4. 두 모델 장단점 대조</h2>
+<div class="grid-2">
+  <div class="card">
+    <h3>스테인리스 가열식 가습기 4.0L (표준 스펙 A)</h3>
+    <p class="meta-line">장점</p>
+    <ul class="pros-cons"><li>별도 교체용 필터가 없어 소모품 비용이 0원입니다.</li><li>스테인리스 내솥 구조로 물때 세척과 관리가 단순합니다.</li><li>겨울철 실내 온도를 소폭 따뜻하게 유지하는 데 유리합니다.</li></ul>
+    <p class="meta-line">유의점</p>
+    <ul class="pros-cons"><li>소비전력이 380W로 타 방식 대비 월 전기요금 부담이 높습니다.</li><li>물 끓는 소리(약 34dB)와 뜨거운 수증기 화상 주의가 필요합니다.</li></ul>
+  </div>
+  <div class="card">
+    <h3>저전력 복합식 가습기 4.2L (표준 스펙 D)</h3>
+    <p class="meta-line">장점</p>
+    <ul class="pros-cons"><li>순수 가열식(380W) 대비 전력 소비가 약 3분의 1 수준(135W)입니다.</li><li>따뜻한 미스트 모드와 일반 초음파 모드를 계절에 따라 전환할 수 있습니다.</li><li>초기 가격 119,000원으로 기능 대비 균형 잡힌 가격대입니다.</li></ul>
+    <p class="meta-line">유의점</p>
+    <ul class="pros-cons"><li>진동자와 가열부를 함께 관리해야 해 세척 부품 수가 다소 많습니다.</li><li>연간 정수·석회 필터 비용 약 18,000원이 추가로 소요됩니다.</li></ul>
+  </div>
+</div>
+
+<h2 class="section-title">5. 사용 상황별 선택 시나리오</h2>
+<div class="grid-3">
+  <div class="card"><h3>1) 장시간 연속 가동 및 전기요금 절감 우선 (복합식(가열+초음파))</h3><p>저전력 복합식 가습기 4.2L (표준 스펙 D)은 정격 135W 설계로 연간 유지비가 60,105원 수준입니다. 누진 구간 진입을 줄이려는 가구에 적합합니다.</p></div><div class="card"><h3>2) 소모품 교체 번거로움 최소화 (가열식)</h3><p>스테인리스 가열식 가습기 4.0L (표준 스펙 A)은 연간 필터 비용이 0원이며 적용 기준은 &#x27;수조 4.0L / 권장 30㎡&#x27;입니다. 정기 소모품 주문 부담을 줄이고 싶다면 고려해 볼 만합니다.</p></div><div class="card"><h3>3) 공간 특성 및 정숙성 기준 (복합식(가열+초음파) vs 가열식)</h3><p>기준 공간 사양은 스테인리스 가열식 가습기 4.0L (표준 스펙 A)(수조 4.0L / 권장 30㎡) 대 저전력 복합식 가습기 4.2L (표준 스펙 D)(수조 4.2L / 권장 33㎡)입니다. 실제 배치 공간 면적과 취침 시간 가동 여부에 따라 아래 슬라이더로 사용시간을 직접 조정해 보세요.</p></div>
+</div>
+
+<section class="source-box">
+  <strong>출처 · 규칙 기준 · 면책 안내</strong><br>
+  · 전기요금 규칙 출처: <a href="https://online.kepco.co.kr/PRM004D00" target="_blank" rel="noopener noreferrer">https://online.kepco.co.kr/PRM004D00</a> (확인일: 2026-12-11)<br>
+  · 제품 사양 참고 출처: <a href="https://eep.energy.or.kr/" target="_blank" rel="noopener noreferrer">https://eep.energy.or.kr/</a> (확인일: 2026-12-11)<br>
+  · 규칙 버전: 2026.12.1 (시행 기준일: 2026-12-11)<br>
+  · 본 전기요금 추정치는 한국전력공사 주택용 전력(저압) 단계별 단가 및 기후환경요금·연료비조정요금·부가가치세(10%)·전력산업기반기금(3.7%)을 반영한 참고 계산입니다. 실제 청구액은 가구 전체 월 누적 사용량, 계절 구분, 복지할인 여부에 따라 달라질 수 있습니다.<br>
+  · 3년 총소유비용(TCO)은 기준 확인 시점의 기기 가격과 표준 가동 조건에 따른 3년 추정 전기요금 및 소모품 비용의 합산치입니다. 실제 사용 환경과 교체 주기에 따라 차이가 발생할 수 있습니다.
+</section>
+
+<script type="application/json" id="ontocalc-payload">{"rules": {"rule_version": "2026.12.1", "effective_date": "2026-12-11", "electricity_residential_low_voltage": {"name": "한국 주택용 전력(저압) 추정 요금 규칙", "source_url": "https://online.kepco.co.kr/PRM004D00", "checked_date": "2026-12-11", "disclaimer": "본 전기요금 추정치는 한국전력공사 주택용 전력(저압) 단계별 단가 및 기후환경요금·연료비조정요금·부가가치세(10%)·전력산업기반기금(3.7%)을 반영한 참고 계산입니다. 실제 청구액은 가구 전체 월 누적 사용량, 계절 구분, 복지할인 여부에 따라 달라질 수 있습니다.", "default_season": "other", "default_marginal_krw_per_kwh": 214.6, "default_days_per_month": 30, "climate_fee_krw_per_kwh": 9.0, "fuel_adjustment_krw_per_kwh": 5.0, "vat_rate": 0.1, "fund_rate": 0.037, "seasons": {"other": {"label": "기타 계절 (9월~6월)", "tiers": [{"max_kwh": 200, "energy_krw_per_kwh": 120.0, "base_krw": 910}, {"max_kwh": 400, "energy_krw_per_kwh": 214.6, "base_krw": 1600}, {"max_kwh": null, "energy_krw_per_kwh": 307.3, "base_krw": 7300}]}, "summer": {"label": "하계 (7월~8월)", "tiers": [{"max_kwh": 300, "energy_krw_per_kwh": 120.0, "base_krw": 910}, {"max_kwh": 450, "energy_krw_per_kwh": 214.6, "base_krw": 1600}, {"max_kwh": null, "energy_krw_per_kwh": 307.3, "base_krw": 7300}]}}}, "tco_and_score": {"horizon_years": 3, "source_url": "https://eep.energy.or.kr/", "checked_date": "2026-12-11", "disclaimer": "3년 총소유비용(TCO)은 기준 확인 시점의 기기 가격과 표준 가동 조건에 따른 3년 추정 전기요금 및 소모품 비용의 합산치입니다. 실제 사용 환경과 교체 주기에 따라 차이가 발생할 수 있습니다.", "categories": {"humidifier": {"label": "가습기", "active_months_per_year": 5, "ref_watt_w": 500, "ref_annual_running_krw": 180000, "ref_noise_min_db": 20, "ref_noise_span_db": 35}, "air_purifier": {"label": "공기청정기", "active_months_per_year": 12, "ref_watt_w": 80, "ref_annual_running_krw": 180000, "ref_noise_min_db": 20, "ref_noise_span_db": 35}, "heater": {"label": "저전력 전기히터", "active_months_per_year": 4, "ref_watt_w": 1500, "ref_annual_running_krw": 220000, "ref_noise_min_db": 18, "ref_noise_span_db": 38}}, "score_weights": {"power_efficiency": 35, "running_cost": 35, "low_noise": 20, "maintenance_ease": 10}}, "jeonse_wolse": {"name": "주택임대차보호법 전월세 전환율 계산 규칙", "source_url": "https://www.law.go.kr/법령/주택임대차보호법", "checked_date": "2026-12-11", "default_base_rate_percent": 3.0, "legal_addon_percent": 2.0, "legal_cap_percent": 10.0, "disclaimer": "주택임대차보호법 제7조의2 및 동법 시행령 기준(연 10%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 반영한 참고 계산입니다. 계약 체결 전 최신 한국은행 기준금리와 임대차 조건을 반드시 별도로 확인하시기 바랍니다."}}, "prod_a": {"id": "hum-steam-400", "name": "스테인리스 가열식 가습기 4.0L (표준 스펙 A)", "category": "humidifier", "watt_w": 380, "annual_filter_krw": 0, "noise_db": 34, "price_valid": true, "price_krw": 159000}, "prod_b": {"id": "hum-hybrid-420", "name": "저전력 복합식 가습기 4.2L (표준 스펙 D)", "category": "humidifier", "watt_w": 135, "annual_filter_krw": 18000, "noise_db": 31, "price_valid": true, "price_krw": 119000}}</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>OntoCalc &amp; Check</strong> · OntoCalc &amp; Check 운영팀<br>
+      외부 추적 스크립트·광고 CDN 없이 공개 규칙만으로 브라우저에서 계산합니다.
+    </div>
+    <div class="footer-links">
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../disclaimer.html">면책 고지</a>
+      <a href="../contact.html">문의</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/calc.js"></script>
+</body>
+</html>

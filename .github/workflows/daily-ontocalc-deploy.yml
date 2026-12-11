@@ -1,0 +1,43 @@
+name: Daily OntoCalc Build, Gate & Deploy
+
+on:
+  schedule:
+    # 매일 04:00 KST (UTC 19:00) 무인 자동 빌드·검증·배포
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  build-gate-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build static site (zero external dependencies)
+        run: python engine/builder.py
+
+      - name: Run CI compliance gate (G1~G4 hard block)
+        run: python gate/check.py
+
+      - name: Run unit & adversarial compliance tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ontocalc' }}

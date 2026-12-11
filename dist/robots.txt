@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ontocalc.pages.dev/sitemap.xml

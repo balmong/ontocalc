@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전월세 전환율·월세 부담 실시간 계산기 | OntoCalc &amp; Check</title>
+  <meta name="description" content="주택임대차보호법 법정 전환율 상한을 기준으로 전세→월세 및 월세→전세 환산액을 즉시 계산합니다.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">Onto<span>Calc</span> &amp; Check</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html">가전 3년 TCO 비교</a>
+      <a href="../calc/jeonse-wolse.html">전월세 전환 계산기</a>
+      <a href="../about.html">계산 규칙 안내</a>
+      <a href="../disclaimer.html">면책·제휴 고지</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+<section class="hero">
+  <div class="meta-line"><a href="../index.html">홈</a> &gt; 주거 금융 규칙 계산기</div>
+  <h1>전월세 전환율 · 월세 부담 실시간 계산기</h1>
+  <p>주택임대차보호법 법정 전환율 상한(연 10.0%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 기준으로 전세↔월세 환산 금액과 상한 초과 여부를 투명하게 점검합니다.</p>
+  <div class="badge-row">
+    <span class="badge">규칙 버전: 2026.12.1</span>
+    <span class="badge badge-green">법령 확인일: 2026-12-11</span>
+    <span class="badge">서버 전송 0건 · 브라우저 즉시 연산</span>
+  </div>
+</section>
+
+<section class="calc-panel" aria-label="전세에서 월세 전환 계산기">
+  <h2>1. 전세 → 반전세·월세 전환 계산</h2>
+  <div class="control-grid">
+    <div class="field">
+      <label for="jw-jeonse">기존 전세 보증금 (만원)</label>
+      <input type="number" id="jw-jeonse" min="0" step="100" value="30000">
+      <span class="field-hint">예: 30000 = 3억 원</span>
+    </div>
+    <div class="field">
+      <label for="jw-deposit">전환 후 보증금 (만원)</label>
+      <input type="number" id="jw-deposit" min="0" step="100" value="10000">
+      <span class="field-hint">예: 10000 = 1억 원</span>
+    </div>
+    <div class="field">
+      <label for="jw-base-rate">한국은행 기준금리 (%)</label>
+      <input type="number" id="jw-base-rate" min="0" max="15" step="0.25" value="3.0">
+      <span class="field-hint">법정 가산율 +2.0%p 자동 반영</span>
+    </div>
+    <div class="field">
+      <label for="jw-custom-rate">임대인 제시 전환율 (%, 비워두면 법정 상한 적용)</label>
+      <input type="number" id="jw-custom-rate" min="0.1" max="20" step="0.1" placeholder="예: 5.0">
+      <span class="field-hint">법정 상한 초과 여부 자동 경고</span>
+    </div>
+    <div class="field">
+      <label for="contract-date">계약 기준일 (YYYY-MM-DD)</label>
+      <input type="date" id="contract-date" min="1900-01-01" max="2099-12-31" value="2026-12-11">
+      <span class="field-warning" id="contract-date-msg" role="alert"></span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-box">
+      <div class="kpi-label">법정 전환율 상한 / 적용율</div>
+      <div class="kpi-value"><span id="jw-out-legal-rate">5.00%</span> / <span id="jw-out-applied-rate">5.00%</span></div>
+      <div class="kpi-sub">기준금리 + 2.0%p 캡</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">추정 월세</div>
+      <div class="kpi-value" id="jw-out-monthly">833,333원</div>
+      <div class="kpi-sub">연간 <span id="jw-out-annual">9,999,996원</span></div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">2년 계약 누적 월세</div>
+      <div class="kpi-value" id="jw-out-2yr">19,999,992원</div>
+      <div class="kpi-sub">24개월 단순 합산</div>
+    </div>
+  </div>
+  <div id="jw-cap-alert" class="alert-box alert-green">적용 전환율(5.00%)이 법정 상한(5.00%) 범위 이내입니다.</div>
+</section>
+
+<section class="calc-panel" aria-label="월세에서 전세 환산 계산기">
+  <h2>2. 월세 → 전세 보증금 역산</h2>
+  <div class="control-grid">
+    <div class="field">
+      <label for="rev-deposit">현재 보증금 (만원)</label>
+      <input type="number" id="rev-deposit" min="0" step="100" value="5000">
+    </div>
+    <div class="field">
+      <label for="rev-rent">현재 월세 (만원)</label>
+      <input type="number" id="rev-rent" min="0" step="5" value="80">
+    </div>
+    <div class="field">
+      <label for="rev-rate">적용 전환율 (%)</label>
+      <input type="number" id="rev-rate" min="0.1" max="20" step="0.1" value="5.0">
+    </div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-box">
+      <div class="kpi-label">월세 환산 보증금</div>
+      <div class="kpi-value" id="rev-out-converted">192,000,000원</div>
+      <div class="kpi-sub">월세 × 12 ÷ 전환율</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">총 전세 환산액</div>
+      <div class="kpi-value" id="rev-out-jeonse">242,000,000원</div>
+      <div class="kpi-sub">현재 보증금 + 환산 보증금</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">활용 팁</div>
+      <div class="kpi-value" style="font-size:1rem;">전세대출 금리와 비교</div>
+      <div class="kpi-sub">전환율 &gt; 대출금리면 전세가 유리한 경향</div>
+    </div>
+  </div>
+</section>
+
+<section class="card" aria-label="맞춤 비교 리포트 PDF 대기 신청">
+  <h2>3. ₩2,900 맞춤 전월세·대출 비교 리포트 PDF (출시 대기 알림)</h2>
+  <p class="meta-line">후보 매물 3곳의 보증금·월세·전세대출 이자·관리비를 1장 PDF 비교표로 정리하는 소액 리포트(₩2,900 예정)를 준비 중입니다. 수요 검증을 위해 관심 항목을 남겨 두실 수 있습니다(현재 베타 단계로 외부 서버 전송 없음).</p>
+  <form id="pdf-waitlist-form" class="control-grid">
+    <div class="field">
+      <label for="waitlist-note">관심 비교 항목 메모</label>
+      <input type="text" id="waitlist-note" placeholder="예: 2년 반전세 vs 버팀목 대출 비교">
+    </div>
+    <div class="field" style="justify-content:flex-end;">
+      <button type="submit" class="btn">출시 대기 관심 등록</button>
+    </div>
+  </form>
+  <div id="pdf-waitlist-result" class="meta-line" style="margin-top:10px;"></div>
+</section>
+
+<section class="source-box">
+  <strong>출처 · 법령 기준 · 면책 안내</strong><br>
+  · 법령 출처: <a href="https://www.law.go.kr/법령/주택임대차보호법" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/법령/주택임대차보호법</a> (확인일: 2026-12-11)<br>
+  · 주택임대차보호법 제7조의2 및 동법 시행령 기준(연 10%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 반영한 참고 계산입니다. 계약 체결 전 최신 한국은행 기준금리와 임대차 조건을 반드시 별도로 확인하시기 바랍니다.
+</section>
+
+<script type="application/json" id="jw-payload">{"name": "주택임대차보호법 전월세 전환율 계산 규칙", "source_url": "https://www.law.go.kr/법령/주택임대차보호법", "checked_date": "2026-12-11", "default_base_rate_percent": 3.0, "legal_addon_percent": 2.0, "legal_cap_percent": 10.0, "disclaimer": "주택임대차보호법 제7조의2 및 동법 시행령 기준(연 10%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 반영한 참고 계산입니다. 계약 체결 전 최신 한국은행 기준금리와 임대차 조건을 반드시 별도로 확인하시기 바랍니다."}</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <strong>OntoCalc &amp; Check</strong> · OntoCalc &amp; Check 운영팀<br>
+      외부 추적 스크립트·광고 CDN 없이 공개 규칙만으로 브라우저에서 계산합니다.
+    </div>
+    <div class="footer-links">
+      <a href="../about.html">소개</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../disclaimer.html">면책 고지</a>
+      <a href="../contact.html">문의</a>
+    </div>
+  </div>
+</footer>
+<script src="../assets/calc.js"></script>
+</body>
+</html>

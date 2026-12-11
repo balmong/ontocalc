@@ -1,0 +1,202 @@
+[
+  {
+    "id": "hum-steam-400",
+    "category": "humidifier",
+    "type": "가열식",
+    "name": "스테인리스 가열식 가습기 4.0L (표준 스펙 A)",
+    "watt_w": 380,
+    "daily_hours_default": 8,
+    "annual_filter_krw": 0,
+    "noise_db": 34,
+    "tank_or_area": "수조 4.0L / 권장 30㎡",
+    "price_krw": 159000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "별도 교체용 필터가 없어 소모품 비용이 0원입니다.",
+      "스테인리스 내솥 구조로 물때 세척과 관리가 단순합니다.",
+      "겨울철 실내 온도를 소폭 따뜻하게 유지하는 데 유리합니다."
+    ],
+    "cons": [
+      "소비전력이 380W로 타 방식 대비 월 전기요금 부담이 높습니다.",
+      "물 끓는 소리(약 34dB)와 뜨거운 수증기 화상 주의가 필요합니다."
+    ]
+  },
+  {
+    "id": "hum-evap-450",
+    "category": "humidifier",
+    "type": "자연기화식",
+    "name": "디스크 자연기화식 가습기 4.5L (표준 스펙 B)",
+    "watt_w": 14,
+    "daily_hours_default": 10,
+    "annual_filter_krw": 38000,
+    "noise_db": 28,
+    "tank_or_area": "수조 4.5L / 권장 35㎡",
+    "price_krw": 229000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "소비전력이 14W 수준으로 장시간 가동해도 전기요금이 매우 낮습니다.",
+      "미세 수증기 입자 방식으로 가구 주변 물맺힘이 적습니다.",
+      "저속 운전 시 28dB 수준으로 취침 환경에 적합합니다."
+    ],
+    "cons": [
+      "초기 기기 가격이 229,000원으로 비교적 높은 편입니다.",
+      "연간 기화 필터·디스크 관리비 약 38,000원과 정기 건조가 필요합니다."
+    ]
+  },
+  {
+    "id": "hum-ultra-500",
+    "category": "humidifier",
+    "type": "초음파식",
+    "name": "상부급수 초음파 가습기 5.0L (표준 스펙 C)",
+    "watt_w": 28,
+    "daily_hours_default": 10,
+    "annual_filter_krw": 12000,
+    "noise_db": 26,
+    "tank_or_area": "수조 5.0L / 권장 32㎡",
+    "price_krw": 69000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "초기 구매가 69,000원과 28W 저전력으로 진입 장벽이 낮습니다.",
+      "작동 소음이 약 26dB로 정숙하며 분무량 조절 응답이 빠릅니다.",
+      "5.0L 대용량 상부급수 구조로 급수 빈도가 적습니다."
+    ],
+    "cons": [
+      "수돗물 미네랄에 의한 백화 현상 관리와 잦은 수조 세척이 필요합니다.",
+      "연간 세라믹볼·연수 카트리지 교체 비용(약 12,000원)이 발생합니다."
+    ]
+  },
+  {
+    "id": "hum-hybrid-420",
+    "category": "humidifier",
+    "type": "복합식(가열+초음파)",
+    "name": "저전력 복합식 가습기 4.2L (표준 스펙 D)",
+    "watt_w": 135,
+    "daily_hours_default": 8,
+    "annual_filter_krw": 18000,
+    "noise_db": 31,
+    "tank_or_area": "수조 4.2L / 권장 33㎡",
+    "price_krw": 119000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "순수 가열식(380W) 대비 전력 소비가 약 3분의 1 수준(135W)입니다.",
+      "따뜻한 미스트 모드와 일반 초음파 모드를 계절에 따라 전환할 수 있습니다.",
+      "초기 가격 119,000원으로 기능 대비 균형 잡힌 가격대입니다."
+    ],
+    "cons": [
+      "진동자와 가열부를 함께 관리해야 해 세척 부품 수가 다소 많습니다.",
+      "연간 정수·석회 필터 비용 약 18,000원이 추가로 소요됩니다."
+    ]
+  },
+  {
+    "id": "air-compact-40",
+    "category": "air_purifier",
+    "type": "원통형 중형 HEPA",
+    "name": "원통형 중형 공기청정기 40㎡ (표준 스펙 A)",
+    "watt_w": 32,
+    "daily_hours_default": 16,
+    "annual_filter_krw": 45000,
+    "noise_db": 27,
+    "tank_or_area": "적용면적 40㎡ (12평형)",
+    "price_krw": 189000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "32W 저전력 설계로 12개월 상시 가동 시 전기요금 부담이 적습니다.",
+      "일체형 원통 필터 교체 비용이 연 45,000원 수준으로 예측 가능합니다.",
+      "원룸·침실에 배치하기 좋은 컴팩트한 점유 면적과 27dB 저소음입니다."
+    ],
+    "cons": [
+      "거실 전체(50㎡ 이상)를 단일 기기로 커버하기에는 풍량이 제한적입니다.",
+      "강풍 운전 시에는 표준 정숙 모드 대비 체감 소음이 커집니다."
+    ]
+  },
+  {
+    "id": "air-dual-60",
+    "category": "air_purifier",
+    "type": "듀얼 흡입 대형 HEPA",
+    "name": "듀얼 흡입 공기청정기 60㎡ (표준 스펙 B)",
+    "watt_w": 48,
+    "daily_hours_default": 16,
+    "annual_filter_krw": 78000,
+    "noise_db": 32,
+    "tank_or_area": "적용면적 60㎡ (18평형)",
+    "price_krw": 349000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "60㎡ 넓은 거실 공간에서도 순환 속도가 빠릅니다.",
+      "전후면 듀얼 흡입 구조로 먼지 센서 반응 후 청정 회복 시간이 짧습니다.",
+      "큰 풍량 대비 정격 소비전력이 48W로 비교적 절제되어 있습니다."
+    ],
+    "cons": [
+      "듀얼 필터 구성으로 연간 필터 교체 비용이 약 78,000원 발생합니다.",
+      "초기 구매 가격(349,000원)과 설치 공간이 중형 모델보다 큽니다."
+    ]
+  },
+  {
+    "id": "heat-carbon-600",
+    "category": "heater",
+    "type": "카본 복사형",
+    "name": "저전력 카본 스탠드 히터 600W (표준 스펙 A)",
+    "watt_w": 600,
+    "daily_hours_default": 4,
+    "annual_filter_krw": 0,
+    "noise_db": 20,
+    "tank_or_area": "개인 공간 / 10㎡ 보조",
+    "price_krw": 79000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "600W 저전력 출력으로 1200W 온풍기 대비 시간당 전기요금이 절반입니다.",
+      "송풍 팬이 없어 약 20dB 수준으로 조용하며 교체 필터 비용이 없습니다.",
+      "전원 인가 후 복사열 전달 속도가 빨라 책상 앞 보조 난방에 적합합니다."
+    ],
+    "cons": [
+      "실내 공기 전체를 데우는 대류 효과는 온풍기보다 제한적입니다.",
+      "발열체 전면 안전거리 확보와 가연물 이격 관리가 필요합니다."
+    ]
+  },
+  {
+    "id": "heat-ptc-1200",
+    "category": "heater",
+    "type": "PTC 세라믹 온풍형",
+    "name": "PTC 세라믹 온풍기 1200W (표준 스펙 B)",
+    "watt_w": 1200,
+    "daily_hours_default": 4,
+    "annual_filter_krw": 15000,
+    "noise_db": 42,
+    "tank_or_area": "방 난방 보조 / 16㎡",
+    "price_krw": 129000,
+    "price_checked_at": "2026-12-11T09:00:00+09:00",
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "affiliate_url": null,
+    "pros": [
+      "1200W 온풍 순환으로 16㎡ 방 전체의 체감 온도를 빠르게 높입니다.",
+      "온도 설정 자동 제어 기능으로 목표 온도 도달 시 출력을 조절합니다.",
+      "불꽃이 없는 PTC 세라믹 발열체를 사용해 전도 차단 등 기본 안전 설계를 갖춥니다."
+    ],
+    "cons": [
+      "고출력(1200W) 장시간 연속 사용 시 누진 구간 진입에 유의해야 합니다.",
+      "송풍 팬 소음(약 42dB)과 연간 흡입구 먼지 필터 관리비(약 15,000원)가 발생합니다."
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "site_name": "OntoCalc & Check",
+  "site_tagline": "전기요금·3년 총소유비용(TCO)·전월세 전환을 공개 규칙으로 투명하게 계산하는 생활 온톨로지 계산기",
+  "base_url": "https://ontocalc.pages.dev",
+  "monetization_enabled": true,
+  "max_daily_new_pages": 3,
+  "price_max_age_hours": 24,
+  "allowed_affiliate_domains": [
+    "link.coupang.com",
+    "coupa.ng"
+  ],
+  "ftc_disclosure_text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "operator_name": "OntoCalc & Check 운영팀",
+  "contact_email": "contact@ontocalc.example",
+  "forbidden_terms": [
+    "최고",
+    "최저가",
+    "100%",
+    "보장",
+    "치료",
+    "바이러스 99.9%",
+    "호흡기 개선",
+    "2027 확정",
+    "무조건"
+  ]
+}

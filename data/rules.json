@@ -1,0 +1,82 @@
+{
+  "rule_version": "2026.12.1",
+  "effective_date": "2026-12-11",
+  "electricity_residential_low_voltage": {
+    "name": "한국 주택용 전력(저압) 추정 요금 규칙",
+    "source_url": "https://online.kepco.co.kr/PRM004D00",
+    "checked_date": "2026-12-11",
+    "disclaimer": "본 전기요금 추정치는 한국전력공사 주택용 전력(저압) 단계별 단가 및 기후환경요금·연료비조정요금·부가가치세(10%)·전력산업기반기금(3.7%)을 반영한 참고 계산입니다. 실제 청구액은 가구 전체 월 누적 사용량, 계절 구분, 복지할인 여부에 따라 달라질 수 있습니다.",
+    "default_season": "other",
+    "default_marginal_krw_per_kwh": 214.6,
+    "default_days_per_month": 30,
+    "climate_fee_krw_per_kwh": 9.0,
+    "fuel_adjustment_krw_per_kwh": 5.0,
+    "vat_rate": 0.1,
+    "fund_rate": 0.037,
+    "seasons": {
+      "other": {
+        "label": "기타 계절 (9월~6월)",
+        "tiers": [
+          { "max_kwh": 200, "energy_krw_per_kwh": 120.0, "base_krw": 910 },
+          { "max_kwh": 400, "energy_krw_per_kwh": 214.6, "base_krw": 1600 },
+          { "max_kwh": null, "energy_krw_per_kwh": 307.3, "base_krw": 7300 }
+        ]
+      },
+      "summer": {
+        "label": "하계 (7월~8월)",
+        "tiers": [
+          { "max_kwh": 300, "energy_krw_per_kwh": 120.0, "base_krw": 910 },
+          { "max_kwh": 450, "energy_krw_per_kwh": 214.6, "base_krw": 1600 },
+          { "max_kwh": null, "energy_krw_per_kwh": 307.3, "base_krw": 7300 }
+        ]
+      }
+    }
+  },
+  "tco_and_score": {
+    "horizon_years": 3,
+    "source_url": "https://eep.energy.or.kr/",
+    "checked_date": "2026-12-11",
+    "disclaimer": "3년 총소유비용(TCO)은 기준 확인 시점의 기기 가격과 표준 가동 조건에 따른 3년 추정 전기요금 및 소모품 비용의 합산치입니다. 실제 사용 환경과 교체 주기에 따라 차이가 발생할 수 있습니다.",
+    "categories": {
+      "humidifier": {
+        "label": "가습기",
+        "active_months_per_year": 5,
+        "ref_watt_w": 500,
+        "ref_annual_running_krw": 180000,
+        "ref_noise_min_db": 20,
+        "ref_noise_span_db": 35
+      },
+      "air_purifier": {
+        "label": "공기청정기",
+        "active_months_per_year": 12,
+        "ref_watt_w": 80,
+        "ref_annual_running_krw": 180000,
+        "ref_noise_min_db": 20,
+        "ref_noise_span_db": 35
+      },
+      "heater": {
+        "label": "저전력 전기히터",
+        "active_months_per_year": 4,
+        "ref_watt_w": 1500,
+        "ref_annual_running_krw": 220000,
+        "ref_noise_min_db": 18,
+        "ref_noise_span_db": 38
+      }
+    },
+    "score_weights": {
+      "power_efficiency": 35,
+      "running_cost": 35,
+      "low_noise": 20,
+      "maintenance_ease": 10
+    }
+  },
+  "jeonse_wolse": {
+    "name": "주택임대차보호법 전월세 전환율 계산 규칙",
+    "source_url": "https://www.law.go.kr/법령/주택임대차보호법",
+    "checked_date": "2026-12-11",
+    "default_base_rate_percent": 3.0,
+    "legal_addon_percent": 2.0,
+    "legal_cap_percent": 10.0,
+    "disclaimer": "주택임대차보호법 제7조의2 및 동법 시행령 기준(연 10%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 반영한 참고 계산입니다. 계약 체결 전 최신 한국은행 기준금리와 임대차 조건을 반드시 별도로 확인하시기 바랍니다."
+  }
+}
