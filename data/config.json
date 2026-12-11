@@ -1,7 +1,7 @@
 {
   "site_name": "OntoCalc & Check",
   "site_tagline": "전기요금·3년 총소유비용(TCO)·전월세 전환을 공개 규칙으로 투명하게 계산하는 생활 온톨로지 계산기",
-  "base_url": "https://ontocalc.pages.dev",
+  "base_url": "https://balmong.github.io/ontocalc",
   "monetization_enabled": true,
   "max_daily_new_pages": 3,
   "price_max_age_hours": 24,

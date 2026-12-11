@@ -1,4 +1,4 @@
-name: Daily OntoCalc Build, Gate & Deploy
+name: Daily OntoCalc Build, Gate & Deploy (GitHub Pages)
 
 on:
   schedule:
@@ -11,10 +11,15 @@ on:
 
 permissions:
   contents: read
-  deployments: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build-gate-deploy:
+  build-and-gate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -34,10 +39,24 @@ jobs:
       - name: Run unit & adversarial compliance tests
         run: python -m unittest discover -s tests -v
 
-      - name: Deploy dist/ to Cloudflare Pages
-        if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-        uses: cloudflare/wrangler-action@v3
+      - name: Ensure .nojekyll for raw static hosting
+        run: touch dist/.nojekyll
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dist artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ontocalc' }}
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-gate
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
