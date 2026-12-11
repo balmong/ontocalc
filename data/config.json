@@ -9,6 +9,11 @@
     "link.coupang.com",
     "coupa.ng"
   ],
+  "allowed_image_domains": [
+    "coupangcdn.com"
+  ],
+  "google_site_verification": "XBjAEtbPLKb8pktXP9uvykSAdaltGRDudEX-MAqrkoY",
+  "naver_site_verification": "ec4c532d068598bab890d84b9408404f85526825",
   "ftc_disclosure_text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "operator_name": "OntoCalc & Check 운영팀",
   "contact_email": "contact@ontocalc.example",

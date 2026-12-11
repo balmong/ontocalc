@@ -3,135 +3,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>가전 3년 TCO · 전월세 전환 온톨로지 계산기 | OntoCalc &amp; Check</title>
+  <title>가전 3년 진짜 유지비(TCO) · 전월세 전환 비교 계산기 | OntoCalc &amp; Check</title>
   <meta name="description" content="전기요금·3년 총소유비용(TCO)·전월세 전환을 공개 규칙으로 투명하게 계산하는 생활 온톨로지 계산기">
+  <meta name="google-site-verification" content="XBjAEtbPLKb8pktXP9uvykSAdaltGRDudEX-MAqrkoY">
+  <meta name="naver-site-verification" content="ec4c532d068598bab890d84b9408404f85526825">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="ftc-notice" role="note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="index.html">Onto<span>Calc</span> &amp; Check</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span><span class="brand-text">Onto<span>Calc</span> &amp; Check</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="index.html">가전 3년 TCO 비교</a>
       <a href="calc/jeonse-wolse.html">전월세 전환 계산기</a>
-      <a href="about.html">계산 규칙 안내</a>
+      <a href="about.html">계산 규칙</a>
       <a href="disclaimer.html">면책·제휴 고지</a>
     </nav>
   </div>
 </header>
 <main class="container">
 
-<section class="hero">
-  <h1>OntoCalc &amp; Check</h1>
-  <p>전기요금·3년 총소유비용(TCO)·전월세 전환을 공개 규칙으로 투명하게 계산하는 생활 온톨로지 계산기</p>
-  <div class="badge-row">
-    <span class="badge">규칙 버전 2026.12.1</span>
-    <span class="badge">기준 확인일 2026-12-11</span>
-    <span class="badge badge-green">비교 페이지 8종 운영 중</span>
+<section class="hero-dark">
+  <div class="hero-eyebrow">가전 3년 진짜 유지비 · 공개 규칙 비교 미디어</div>
+  <h1>기기값만 보고 샀다가 <em>전기세·필터비 폭탄?</em><br>3년 진짜 유지비를 10초 만에 비교하세요</h1>
+  <p class="hero-sub">한전 주택용 전력 누진 단가와 연간 소모품비를 공개 공식으로 합산해 기기값 + 3년 유지비(TCO)와 손익분기 역전 시점을 숫자로 보여드립니다.</p>
+  <div class="hero-actions">
+    <a class="btn-hero-primary" href="#vs-hub">인기 VS 매치업 8종 보기 ↓</a>
+    <a class="btn-hero-ghost" href="calc/jeonse-wolse.html">전월세 전환율 계산기 →</a>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-card">
+      <div class="trust-card-top">
+        <span class="trust-card-title">공개 한전 누진 규칙</span>
+        <span class="trust-pill">v2026.12.1</span>
+      </div>
+      <p>주택용 저압 1~3단계 단가 + 기후·연료비·부가세 10%·기금 3.7%까지 투명 반영</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-card-top">
+        <span class="trust-card-title">3년 TCO 자동 연산</span>
+        <span class="trust-pill">비교 8종</span>
+      </div>
+      <p>초기 기기값 + 3년 전기요금 + 3년 필터비를 실시간 슬라이더·SVG 차트로 비교</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-card-top">
+        <span class="trust-card-title">매일 04:00 자동 검증</span>
+        <span class="trust-pill">24h 신선도</span>
+      </div>
+      <p>확인 24시간 초과 가격 자동 숨김 · 외부 광고/추적 스크립트 0건</p>
+    </div>
   </div>
 </section>
 
-<section class="card" style="margin-bottom:24px;">
-  <h2>주거 금융 규칙 계산기 (트랙 A)</h2>
-  <p>전세 보증금 일부를 월세로 전환할 때 법정 전환율 상한(기준금리 + 2.0%p)을 초과하는지 즉시 확인하세요.</p>
-  <a class="btn" href="calc/jeonse-wolse.html">전월세 전환·월세 부담 계산기 열기</a>
-</section>
-
-<h2 class="section-title">12월 계절 가전 1:1 3년 TCO 비교 허브</h2>
-<div class="filter-bar" role="group" aria-label="카테고리 필터">
-  <button type="button" class="filter-btn active" data-filter-category="all">전체 (8)</button>
-  <button type="button" class="filter-btn" data-filter-category="humidifier">가습기</button>
-  <button type="button" class="filter-btn" data-filter-category="air_purifier">공기청정기</button>
-  <button type="button" class="filter-btn" data-filter-category="heater">저전력 전기히터</button>
+<!-- 인기 VS 매치업 허브 -->
+<div class="section-head" id="vs-hub">
+  <div>
+    <h2 class="section-title">가전 1:1 VS 매치업 · 3년 유지비 비교</h2>
+    <p class="section-sub">실제 제품 사진과 3년 비용 격차를 한눈에 보고 원하는 매치업을 눌러 시뮬레이션하세요.</p>
+  </div>
 </div>
 
-<section class="grid-2" aria-label="1:1 비교 페이지 목록">
-  <article class="card compare-card" data-card-category="humidifier">
+<div class="filter-bar" role="group" aria-label="카테고리 필터">
+  <button type="button" class="filter-btn active" data-filter-category="all">전체 (8)</button>
+  <button type="button" class="filter-btn" data-filter-category="humidifier">가습기 (6)</button>
+  <button type="button" class="filter-btn" data-filter-category="air_purifier">공기청정기 (1)</button>
+  <button type="button" class="filter-btn" data-filter-category="heater">저전력 전기히터 (1)</button>
+</div>
+
+<section class="grid-2" aria-label="1:1 VS 매치업 비교 목록">
+  <article class="matchup-card" data-card-category="humidifier">
   <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">가열식 vs 자연기화식</span>
-    <h3 style="margin-top:10px;">가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) vs 자연기화식 가습기 (대표: cuore 고래 CHD-E15W)</h3>
-    <p class="meta-line">월 전기요금 격차 약 22,832원 · 3년 유지비 격차 228,480원 · 손익분기 회수 불필요</p>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 30.0만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a818/a064b19580388f802b5d52e37e13578a0b9cf1285d5be66cdbd669ebc388.png" alt="가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="마이프랜드 스티모 MF-88"></div>
+        <div class="matchup-side-type">가열식</div>
+        <div class="matchup-side-model">마이프랜드 스티모 MF-88</div>
+        <span class="matchup-side-spec">380W · 34dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5680938016787-80a3dd5d-2cc0-4b7e-a58a-054f93b1b84f.jpg" alt="자연기화식 가습기 (대표: cuore 고래 CHD-E15W) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="cuore 고래 CHD-E15W"></div>
+        <div class="matchup-side-type">자연기화식</div>
+        <div class="matchup-side-model">cuore 고래 CHD-E15W</div>
+        <span class="matchup-side-spec">14W · 28dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">가열식 vs 자연기화식</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 22,832원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 8시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 자연기화식(cuore 고래 CHD-E15W) 쪽이 약 30.0만원 유리합니다.</div>
   </div>
   <div>
-    <a class="btn" href="compare/hum-steam-400-vs-hum-evap-450.html">상세 비교 및 실시간 계산</a>
+    <a class="btn-matchup" href="compare/hum-steam-400-vs-hum-evap-450.html">비교 결과 &amp; 계산기 보기 →</a>
   </div>
-</article><article class="card compare-card" data-card-category="humidifier">
+</article><article class="matchup-card" data-card-category="humidifier">
   <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">가열식 vs 초음파식</span>
-    <h3 style="margin-top:10px;">가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) vs 분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M)</h3>
-    <p class="meta-line">월 전기요금 격차 약 21,958원 · 3년 유지비 격차 293,370원 · 손익분기 회수 불필요</p>
-  </div>
-  <div>
-    <a class="btn" href="compare/hum-steam-400-vs-hum-ultra-500.html">상세 비교 및 실시간 계산</a>
-  </div>
-</article><article class="card compare-card" data-card-category="humidifier">
-  <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">가열식 vs 복합식(가열+초음파)</span>
-    <h3 style="margin-top:10px;">가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) vs 복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02)</h3>
-    <p class="meta-line">월 전기요금 격차 약 15,284원 · 3년 유지비 격차 175,260원 · 손익분기 회수 불필요</p>
-  </div>
-  <div>
-    <a class="btn" href="compare/hum-steam-400-vs-hum-hybrid-420.html">상세 비교 및 실시간 계산</a>
-  </div>
-</article><article class="card compare-card" data-card-category="humidifier">
-  <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">자연기화식 vs 초음파식</span>
-    <h3 style="margin-top:10px;">자연기화식 가습기 (대표: cuore 고래 CHD-E15W) vs 분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M)</h3>
-    <p class="meta-line">월 전기요금 격차 약 1,091원 · 3년 유지비 격차 61,635원 · 손익분기 회수 불필요</p>
-  </div>
-  <div>
-    <a class="btn" href="compare/hum-evap-450-vs-hum-ultra-500.html">상세 비교 및 실시간 계산</a>
-  </div>
-</article><article class="card compare-card" data-card-category="humidifier">
-  <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">자연기화식 vs 복합식(가열+초음파)</span>
-    <h3 style="margin-top:10px;">자연기화식 가습기 (대표: cuore 고래 CHD-E15W) vs 복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02)</h3>
-    <p class="meta-line">월 전기요금 격차 약 9,435원 · 3년 유지비 격차 81,525원 · 손익분기 7.5가동개월</p>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 42.5만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a818/a064b19580388f802b5d52e37e13578a0b9cf1285d5be66cdbd669ebc388.png" alt="가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="마이프랜드 스티모 MF-88"></div>
+        <div class="matchup-side-type">가열식</div>
+        <div class="matchup-side-model">마이프랜드 스티모 MF-88</div>
+        <span class="matchup-side-spec">380W · 34dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/548798481929852-a466f556-3716-4ddb-9d69-64c878047fcd.jpg" alt="분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="시프이컴 CIF-HF01M"></div>
+        <div class="matchup-side-type">초음파식</div>
+        <div class="matchup-side-model">시프이컴 CIF-HF01M</div>
+        <span class="matchup-side-spec">28W · 26dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">가열식 vs 초음파식</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 21,958원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 8시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 초음파식(시프이컴 CIF-HF01M) 쪽이 약 42.5만원 유리합니다.</div>
   </div>
   <div>
-    <a class="btn" href="compare/hum-evap-450-vs-hum-hybrid-420.html">상세 비교 및 실시간 계산</a>
+    <a class="btn-matchup" href="compare/hum-steam-400-vs-hum-ultra-500.html">비교 결과 &amp; 계산기 보기 →</a>
   </div>
-</article><article class="card compare-card" data-card-category="humidifier">
+</article><article class="matchup-card" data-card-category="humidifier">
   <div>
-    <span class="badge">가습기</span>
-    <span class="badge badge-green">초음파식 vs 복합식(가열+초음파)</span>
-    <h3 style="margin-top:10px;">분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M) vs 복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02)</h3>
-    <p class="meta-line">월 전기요금 격차 약 8,344원 · 3년 유지비 격차 143,160원 · 손익분기 회수 불필요</p>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 28.7만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/a818/a064b19580388f802b5d52e37e13578a0b9cf1285d5be66cdbd669ebc388.png" alt="가열식 가습기 4.5L급 (대표: 마이프랜드 스티모 MF-88) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="마이프랜드 스티모 MF-88"></div>
+        <div class="matchup-side-type">가열식</div>
+        <div class="matchup-side-model">마이프랜드 스티모 MF-88</div>
+        <span class="matchup-side-spec">380W · 34dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/e640234a-471e-4ca8-9693-7c9dc08d6afa_1783922719820.jpeg" alt="복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="디오프X듀플렉스 THF02"></div>
+        <div class="matchup-side-type">복합식(가열+초음파)</div>
+        <div class="matchup-side-model">디오프X듀플렉스 THF02</div>
+        <span class="matchup-side-spec">135W · 31dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">가열식 vs 복합식(가열+초음파)</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 15,284원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 8시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 복합식(가열+초음파)(디오프X듀플렉스 THF02) 쪽이 약 28.7만원 유리합니다.</div>
   </div>
   <div>
-    <a class="btn" href="compare/hum-ultra-500-vs-hum-hybrid-420.html">상세 비교 및 실시간 계산</a>
+    <a class="btn-matchup" href="compare/hum-steam-400-vs-hum-hybrid-420.html">비교 결과 &amp; 계산기 보기 →</a>
   </div>
-</article><article class="card compare-card" data-card-category="air_purifier">
+</article><article class="matchup-card" data-card-category="humidifier">
   <div>
-    <span class="badge">공기청정기</span>
-    <span class="badge badge-green">원통형 중형 HEPA vs 대형 HEPA</span>
-    <h3 style="margin-top:10px;">중형 공기청정기 43㎡급 (대표: 위닉스 제로S AZSE430-JWK) vs 대형 공기청정기 60㎡급 (대표: 코웨이 에어 카트리지 AP-1821F)</h3>
-    <p class="meta-line">월 전기요금 격차 약 1,997원 · 3년 유지비 격차 170,892원 · 손익분기 회수 불필요</p>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 12.2만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5680938016787-80a3dd5d-2cc0-4b7e-a58a-054f93b1b84f.jpg" alt="자연기화식 가습기 (대표: cuore 고래 CHD-E15W) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="cuore 고래 CHD-E15W"></div>
+        <div class="matchup-side-type">자연기화식</div>
+        <div class="matchup-side-model">cuore 고래 CHD-E15W</div>
+        <span class="matchup-side-spec">14W · 28dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/548798481929852-a466f556-3716-4ddb-9d69-64c878047fcd.jpg" alt="분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="시프이컴 CIF-HF01M"></div>
+        <div class="matchup-side-type">초음파식</div>
+        <div class="matchup-side-model">시프이컴 CIF-HF01M</div>
+        <span class="matchup-side-spec">28W · 26dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">자연기화식 vs 초음파식</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 1,091원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 10시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 초음파식(시프이컴 CIF-HF01M) 쪽이 약 12.2만원 유리합니다.</div>
   </div>
   <div>
-    <a class="btn" href="compare/air-compact-40-vs-air-dual-60.html">상세 비교 및 실시간 계산</a>
+    <a class="btn-matchup" href="compare/hum-evap-450-vs-hum-ultra-500.html">비교 결과 &amp; 계산기 보기 →</a>
   </div>
-</article><article class="card compare-card" data-card-category="heater">
+</article><article class="matchup-card" data-card-category="humidifier">
   <div>
-    <span class="badge">저전력 전기히터</span>
-    <span class="badge badge-green">카본 복사형 vs PTC 세라믹 온풍형</span>
-    <h3 style="margin-top:10px;">카본 전기히터 600W급 (대표: 더모아플러스샵 DMA-JH18W) vs PTC 타워 온풍기 1200W급 (대표: 홈플래닛 DQ2133R)</h3>
-    <p class="meta-line">월 전기요금 격차 약 18,714원 · 3년 유지비 격차 269,568원 · 손익분기 회수 불필요</p>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 4.1만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5680938016787-80a3dd5d-2cc0-4b7e-a58a-054f93b1b84f.jpg" alt="자연기화식 가습기 (대표: cuore 고래 CHD-E15W) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="cuore 고래 CHD-E15W"></div>
+        <div class="matchup-side-type">자연기화식</div>
+        <div class="matchup-side-model">cuore 고래 CHD-E15W</div>
+        <span class="matchup-side-spec">14W · 28dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/e640234a-471e-4ca8-9693-7c9dc08d6afa_1783922719820.jpeg" alt="복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="디오프X듀플렉스 THF02"></div>
+        <div class="matchup-side-type">복합식(가열+초음파)</div>
+        <div class="matchup-side-model">디오프X듀플렉스 THF02</div>
+        <span class="matchup-side-spec">135W · 31dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">자연기화식 vs 복합식(가열+초음파)</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 9,435원 · 손익분기 7.5가동개월</div>
+    <div class="matchup-verdict">동일 하루 10시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 자연기화식(cuore 고래 CHD-E15W) 쪽이 약 4.1만원 유리합니다.</div>
   </div>
   <div>
-    <a class="btn" href="compare/heat-carbon-600-vs-heat-ptc-1200.html">상세 비교 및 실시간 계산</a>
+    <a class="btn-matchup" href="compare/hum-evap-450-vs-hum-hybrid-420.html">비교 결과 &amp; 계산기 보기 →</a>
+  </div>
+</article><article class="matchup-card" data-card-category="humidifier">
+  <div>
+    <div class="matchup-top">
+      <span class="badge badge-blue">가습기</span>
+      <span class="diff-pill">💰 3년 총비용 약 16.3만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/548798481929852-a466f556-3716-4ddb-9d69-64c878047fcd.jpg" alt="분리형 초음파 가습기 4L급 (대표: 시프이컴 CIF-HF01M) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="시프이컴 CIF-HF01M"></div>
+        <div class="matchup-side-type">초음파식</div>
+        <div class="matchup-side-model">시프이컴 CIF-HF01M</div>
+        <span class="matchup-side-spec">28W · 26dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t3a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/image_audit/stage/manual/e640234a-471e-4ca8-9693-7c9dc08d6afa_1783922719820.jpeg" alt="복합식 가습기 6L급 (대표: 디오프X듀플렉스 THF02) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="디오프X듀플렉스 THF02"></div>
+        <div class="matchup-side-type">복합식(가열+초음파)</div>
+        <div class="matchup-side-model">디오프X듀플렉스 THF02</div>
+        <span class="matchup-side-spec">135W · 31dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">초음파식 vs 복합식(가열+초음파)</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 8,344원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 10시간 · 연 5개월 가동 기준, 3년 총비용(기기+전기+필터)은 초음파식(시프이컴 CIF-HF01M) 쪽이 약 16.3만원 유리합니다.</div>
+  </div>
+  <div>
+    <a class="btn-matchup" href="compare/hum-ultra-500-vs-hum-hybrid-420.html">비교 결과 &amp; 계산기 보기 →</a>
+  </div>
+</article><article class="matchup-card" data-card-category="air_purifier">
+  <div>
+    <div class="matchup-top">
+      <span class="badge badge-blue">공기청정기</span>
+      <span class="diff-pill">💰 3년 총비용 약 28.1만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/c408/77dd4b8a521350b11caa8ad5daa5a6c0c65c2ce8ac6511d2da9f33bb14cc.jpg" alt="중형 공기청정기 43㎡급 (대표: 위닉스 제로S AZSE430-JWK) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="위닉스 제로S AZSE430-JWK"></div>
+        <div class="matchup-side-type">원통형 중형 HEPA</div>
+        <div class="matchup-side-model">위닉스 제로S AZSE430-JWK</div>
+        <span class="matchup-side-spec">32W · 27dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/dmswdxnj/a670403a21c34c48bacc5297dd866085.jpg" alt="대형 공기청정기 60㎡급 (대표: 코웨이 에어 카트리지 AP-1821F) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="코웨이 에어 카트리지 AP-1821F"></div>
+        <div class="matchup-side-type">대형 HEPA</div>
+        <div class="matchup-side-model">코웨이 에어 카트리지 AP-1821F</div>
+        <span class="matchup-side-spec">48W · 32dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">원통형 중형 HEPA vs 대형 HEPA</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 1,997원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 16시간 · 연 12개월 가동 기준, 3년 총비용(기기+전기+필터)은 원통형 중형 HEPA(위닉스 제로S AZSE430-JWK) 쪽이 약 28.1만원 유리합니다.</div>
+  </div>
+  <div>
+    <a class="btn-matchup" href="compare/air-compact-40-vs-air-dual-60.html">비교 결과 &amp; 계산기 보기 →</a>
+  </div>
+</article><article class="matchup-card" data-card-category="heater">
+  <div>
+    <div class="matchup-top">
+      <span class="badge badge-blue">저전력 전기히터</span>
+      <span class="diff-pill">💰 3년 총비용 약 28.0만원 차이</span>
+    </div>
+
+    <div class="matchup-stage" style="margin:12px 0;">
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2024/10/31/16/3/a629b4b4-1ba7-4e51-afa3-eb6996691ff8.jpg" alt="카본 전기히터 600W급 (대표: 더모아플러스샵 DMA-JH18W) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="더모아플러스샵 DMA-JH18W"></div>
+        <div class="matchup-side-type">카본 복사형</div>
+        <div class="matchup-side-model">더모아플러스샵 DMA-JH18W</div>
+        <span class="matchup-side-spec">600W · 20dB</span>
+      </div>
+      <div class="vs-emblem" aria-hidden="true">VS</div>
+      <div class="matchup-side">
+        <div class="hub-photo-box"><img src="https://thumbnail7.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/5570926200647505-ef582000-4ce0-469a-8bce-af81e14285dc.jpg" alt="PTC 타워 온풍기 1200W급 (대표: 홈플래닛 DQ2133R) 대표 제품 이미지" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#ffffff;color:#64748b;font-size:12px;" data-fallback-label="홈플래닛 DQ2133R"></div>
+        <div class="matchup-side-type">PTC 세라믹 온풍형</div>
+        <div class="matchup-side-model">홈플래닛 DQ2133R</div>
+        <span class="matchup-side-spec">1200W · 42dB</span>
+      </div>
+    </div>
+
+    <h3 class="matchup-title">카본 복사형 vs PTC 세라믹 온풍형</h3>
+    <div class="meta-line" style="margin:4px 0 10px;">월 전기요금 격차 약 18,714원 · 손익분기 회수 불필요</div>
+    <div class="matchup-verdict">동일 하루 4시간 · 연 4개월 가동 기준, 3년 총비용(기기+전기+필터)은 카본 복사형(더모아플러스샵 DMA-JH18W) 쪽이 약 28.0만원 유리합니다.</div>
+  </div>
+  <div>
+    <a class="btn-matchup" href="compare/heat-carbon-600-vs-heat-ptc-1200.html">비교 결과 &amp; 계산기 보기 →</a>
   </div>
 </article>
 </section>
 
+<!-- 에디토리얼 인포그래픽 섹션 -->
+<section class="editorial-section" aria-label="가전 숨은 비용 인포그래픽">
+  <div class="section-head" style="margin-top:0;">
+    <div>
+      <h2 class="section-title">가전 살 때 80%가 놓치는 3가지 숨은 비용</h2>
+      <p class="section-sub">할인가 숫자만 보고 결제하기 전에 꼭 확인해야 할 3년 TCO 구조입니다.</p>
+    </div>
+  </div>
+  <div class="grid-3">
+    <article class="editorial-card">
+      <div class="editorial-svg-wrap"><svg viewBox="0 0 280 110" role="img" aria-label="한전 주택용 전력 누진 1~3단계 상승 그래프" style="width:100%;height:auto;display:block;">
+  <rect x="24" y="64" width="52" height="32" rx="6" fill="#93c5fd"/>
+  <text x="50" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#1e40af">120원</text>
+  <text x="50" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">1단계</text>
+  <rect x="114" y="40" width="52" height="56" rx="6" fill="#2563eb"/>
+  <text x="140" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">214.6원</text>
+  <text x="140" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">2단계</text>
+  <rect x="204" y="16" width="52" height="80" rx="6" fill="#ea580c"/>
+  <text x="230" y="11" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">307.3원</text>
+  <text x="230" y="106" text-anchor="middle" font-size="10.5" fill="#64748b">3단계</text>
+</svg></div>
+      <h3>① 전기요금 누진의 함정</h3>
+      <p>가정 전력 사용량이 400kWh를 넘으면 kWh당 단가가 1단계(120원) 대비 2.5배 이상(307.3원) 뜁니다. 가열식 가습기·온풍기 같은 고출력 가전은 누진 구간을 반드시 시뮬레이션해야 합니다.</p>
+    </article>
+    <article class="editorial-card">
+      <div class="editorial-svg-wrap"><svg viewBox="0 0 280 110" role="img" aria-label="연간 필터 및 소모품비 3년 누적 그래프" style="width:100%;height:auto;display:block;">
+  <rect x="20" y="24" width="110" height="22" rx="5" fill="#1e293b"/>
+  <text x="75" y="39" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">기기값</text>
+  <rect x="134" y="24" width="126" height="22" rx="5" fill="#f59e0b"/>
+  <text x="197" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">3년 필터 + 소모품</text>
+  <rect x="20" y="62" width="140" height="22" rx="5" fill="#1e293b"/>
+  <text x="90" y="77" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">필터 없는 구조</text>
+  <rect x="164" y="62" width="38" height="22" rx="5" fill="#10b981"/>
+  <text x="183" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">0원</text>
+</svg></div>
+      <h3>② 매년 쌓이는 필터·소모품비</h3>
+      <p>기기값이 저렴해도 연 4~8만원대 기화·HEPA 필터를 3년 교체하면 기기값에 맞먹는 소모품비가 누적됩니다. OntoCalc는 3년 필터비를 스택 바로 투명하게 분리해 보여줍니다.</p>
+    </article>
+    <article class="editorial-card">
+      <div class="editorial-svg-wrap"><svg viewBox="0 0 280 110" role="img" aria-label="기기값과 유지비 역전 시점 손익분기 교차 그래프" style="width:100%;height:auto;display:block;">
+  <line x1="22" y1="92" x2="262" y2="92" stroke="#cbd5e1" stroke-width="1.5"/>
+  <polyline points="28,76 112,56 196,36 254,18" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+  <polyline points="28,54 112,50 196,46 254,42" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="140" cy="49" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+  <text x="140" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#047857">손익분기 역전!</text>
+  <text x="34" y="105" font-size="10" fill="#64748b">구매 직후</text>
+  <text x="220" y="105" font-size="10" fill="#64748b">3년 누적</text>
+</svg></div>
+      <h3>③ 기기값 + 유지비 역전 시점</h3>
+      <p>초기 구매가가 몇 만원 더 비싼 저전력 모델이라도 월 전기요금 절감으로 몇 가동개월 만에 차액을 회수하고, 이후 3년 누적 비용을 크게 줄여줍니다.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 전월세 계산기 스포트라이트 -->
+<section class="jw-spotlight" aria-label="전월세 전환율 계산기 안내">
+  <div>
+    <span class="badge badge-green">주거 금융 규칙 계산기</span>
+    <h2>반전세·월세 전환율, 법정 상한 초과 여부 3초 점검</h2>
+    <p>주택임대차보호법 기준(연 10%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)으로 적정 월세와 상한 초과 금액을 토스풍 게이지로 즉시 확인하세요.</p>
+  </div>
+  <a class="btn" href="calc/jeonse-wolse.html">전월세 전환 계산기 열기 →</a>
+</section>
+
 <section class="source-box">
-  <strong>운영 투명성 안내</strong><br>
+  <strong>운영 투명성 및 데이터 신선도 안내</strong><br>
   · 모든 수치는 한국전력공사 주택용 전력(저압) 단가와 공개 법령 기준을 바탕으로 결정론적 규칙으로 산출됩니다.<br>
   · 가격 정보는 확인 시각 기준 24시간이 경과하면 자동으로 숨김 처리됩니다.<br>
   · 기준 확인일: 2026-12-11 · 규칙 버전: 2026.12.1
@@ -142,7 +392,7 @@
   <div class="footer-inner">
     <div>
       <strong>OntoCalc &amp; Check</strong> · OntoCalc &amp; Check 운영팀<br>
-      외부 추적 스크립트·광고 CDN 없이 공개 규칙만으로 브라우저에서 계산합니다.
+      외부 추적 스크립트·광고 CDN 없이 공개 한전 요금·법령 규칙만으로 브라우저에서 즉시 계산합니다.
     </div>
     <div class="footer-links">
       <a href="about.html">소개</a>

@@ -72,10 +72,26 @@ TRUST_PAGES = [
 
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 URL_RE = re.compile(r"https://[^\s\"'<>]+")
+VOID_TAGS = {
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr",
+}
 
 
 class PageInspector(HTMLParser):
-    """HTML DOM 구조, 링크, 첫 가시 블록, 가격 슬롯, 날짜 입력, 가시 텍스트를 파싱."""
+    """HTML DOM 구조, 링크, 이미지, 첫 가시 블록, 가격 슬롯, 날짜 입력, 가시 텍스트를 파싱."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -90,6 +106,8 @@ class PageInspector(HTMLParser):
         self._first_block_depth = 0
 
         self.links: list[dict[str, str]] = []
+        self.images: list[dict[str, str]] = []
+        self.meta_tags: list[dict[str, str]] = []
         self.external_assets: list[str] = []
         self.date_inputs: list[dict[str, str]] = []
         self.price_slots: list[dict[str, Any]] = []
@@ -104,6 +122,15 @@ class PageInspector(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_map = {k.lower(): (v or "") for k, v in attrs}
         t = tag.lower()
+        is_void = t in VOID_TAGS
+
+        if t == "meta":
+            self.meta_tags.append(
+                {
+                    "name": attr_map.get("name", ""),
+                    "content": attr_map.get("content", ""),
+                }
+            )
 
         if t in ("script", "style"):
             self.skip_text_depth += 1
@@ -116,8 +143,21 @@ class PageInspector(HTMLParser):
 
         if t == "link":
             href = attr_map.get("href", "")
-            if (href.startswith("http://") or href.startswith("https://")) and "stylesheet" in attr_map.get("rel", "").lower():
-                self.external_assets.append(f"<link href={href}>")
+            rel_val = attr_map.get("rel", "").lower()
+            if (href.startswith("http://") or href.startswith("https://")) and any(
+                tok in rel_val for tok in ("stylesheet", "preload", "preconnect", "dns-prefetch", "modulepreload")
+            ):
+                self.external_assets.append(f"<link rel={rel_val} href={href}>")
+
+        if t == "img":
+            self.images.append(
+                {
+                    "src": attr_map.get("src", ""),
+                    "alt": attr_map.get("alt", ""),
+                    "loading": attr_map.get("loading", ""),
+                    "referrerpolicy": attr_map.get("referrerpolicy", ""),
+                }
+            )
 
         if t == "body":
             self.in_body = True
@@ -131,16 +171,18 @@ class PageInspector(HTMLParser):
                     "class": attr_map.get("class", ""),
                     "text_chunks": [],
                 }
-                self._capturing_first_block = True
-                self._first_block_depth = 1
-            elif self._capturing_first_block:
+                if not is_void:
+                    self._capturing_first_block = True
+                    self._first_block_depth = 1
+            elif self._capturing_first_block and not is_void:
                 self._first_block_depth += 1
-            self.body_depth += 1
+            if not is_void:
+                self.body_depth += 1
 
         if t == "main":
             self.in_main = True
             self.main_depth = 1
-        elif self.in_main:
+        elif self.in_main and not is_void:
             self.main_depth += 1
 
         if t == "a":
@@ -168,13 +210,16 @@ class PageInspector(HTMLParser):
                 "text_chunks": [],
             }
             self.price_slots.append(slot)
-            self._active_price_slot = slot
-            self._price_slot_depth = 1
-        elif self._active_price_slot is not None:
+            if not is_void:
+                self._active_price_slot = slot
+                self._price_slot_depth = 1
+        elif self._active_price_slot is not None and not is_void:
             self._price_slot_depth += 1
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
+        if t in VOID_TAGS:
+            return
         if t in ("script", "style"):
             self.skip_text_depth = max(0, self.skip_text_depth - 1)
             if t == "script" and self._in_payload_script:
@@ -267,6 +312,7 @@ def run_compliance_gate(
     products_by_id = {p["id"]: p for p in products}
 
     allowed_domains: list[str] = list(config.get("allowed_affiliate_domains", []))
+    allowed_image_domains: list[str] = list(config.get("allowed_image_domains", []))
     monetization_enabled = bool(config.get("monetization_enabled", False))
     ftc_text = str(config["ftc_disclosure_text"]).strip()
     max_age_hours = float(config["price_max_age_hours"])
@@ -300,9 +346,26 @@ def run_compliance_gate(
         inspector = PageInspector()
         inspector.feed(content)
 
-        # 외부 CDN 금지
+        # 외부 CDN 금지 (<script>/<link> 0건 하드 차단)
         for asset in inspector.external_assets:
             errors.append(f"[G4] {rel_path}: 외부 CDN 자산 감지 -> {asset}")
+
+        # 외부 이미지 화이트리스트 검사 (allowed_image_domains 만 허용)
+        for img in inspector.images:
+            src = img["src"].strip()
+            if src.startswith("http://") or src.startswith("https://"):
+                parsed_img = urlparse(src)
+                img_host = (parsed_img.hostname or "").lower()
+                if parsed_img.scheme != "https" or not img_host or not host_matches_domain(img_host, allowed_image_domains):
+                    errors.append(
+                        f"[G4] {rel_path}: 허용 이미지 도메인({allowed_image_domains}) 외 외부 이미지 차단 -> {src}"
+                    )
+            if img["referrerpolicy"].lower() != "no-referrer":
+                errors.append(f"[G4] {rel_path}: <img> referrerpolicy='no-referrer' 누락 -> {src}")
+            if img["loading"].lower() != "lazy":
+                errors.append(f"[G4] {rel_path}: <img> loading='lazy' 누락 -> {src}")
+            if not img["alt"].strip():
+                errors.append(f"[G4] {rel_path}: <img> alt 속성 누락 -> {src}")
 
         # 날짜 입력 가드레일 검사
         for din in inspector.date_inputs:
@@ -408,6 +471,14 @@ def run_compliance_gate(
             errors.append(f"[G4] products.json[{idx}]({prod.get('id')}): source_url(https://) 누락")
         if not DATE_RE.fullmatch(str(prod.get("checked_date", ""))):
             errors.append(f"[G4] products.json[{idx}]({prod.get('id')}): checked_date YYYY-MM-DD 형식 위반")
+        img_url = str(prod.get("image_url", "")).strip()
+        if img_url:
+            parsed_img = urlparse(img_url)
+            img_host = (parsed_img.hostname or "").lower()
+            if parsed_img.scheme != "https" or not img_host or not host_matches_domain(img_host, allowed_image_domains):
+                errors.append(
+                    f"[G4] products.json[{idx}]({prod.get('id')}): 허용 도메인 외 image_url 차단 -> {img_url}"
+                )
     if not DATE_RE.fullmatch(str(rules.get("effective_date", ""))):
         errors.append("[G4] rules.json: effective_date YYYY-MM-DD 형식 위반")
 

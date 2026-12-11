@@ -1,4 +1,4 @@
-/* OntoCalc & Check — 오프라인 규칙 기반 인터랙티브 연산기 (외부 의존성 0건) */
+/* OntoCalc & Check — 오프라인 규칙 기반 인터랙티브 연산기 & 실시간 SVG 차트 (외부 의존성 0건) */
 (function () {
   "use strict";
 
@@ -22,6 +22,49 @@
       return "가격 숨김(만료)";
     }
     return Math.round(val).toLocaleString("ko-KR") + "원";
+  }
+
+  function fmtManwonShort(val) {
+    var abs = Math.abs(Math.round(val));
+    if (abs >= 10000) {
+      var man = abs / 10000.0;
+      return (man >= 100 ? Math.round(man).toLocaleString("ko-KR") : man.toFixed(1)) + "만";
+    }
+    return abs.toLocaleString("ko-KR");
+  }
+
+  function escSvg(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* 이미지 깨짐 대비 깔끔한 폴백 핸들러 (사전 실패·지연 실패 모두 대응) */
+  function initImageFallbacks() {
+    var imgs = document.querySelectorAll("img[data-fallback-label]");
+    function applyFallback(img) {
+      if (img.getAttribute("data-fallback-done")) return;
+      img.setAttribute("data-fallback-done", "1");
+      var label = img.getAttribute("data-fallback-label") || "제품 이미지";
+      var parent = img.parentElement;
+      if (parent) {
+        parent.classList.add("prod-photo-fallback");
+        img.style.display = "none";
+        var span = document.createElement("span");
+        span.textContent = label;
+        parent.appendChild(span);
+      }
+    }
+    imgs.forEach(function (img) {
+      img.addEventListener("error", function () {
+        applyFallback(img);
+      });
+      if (img.complete && img.naturalWidth === 0) {
+        applyFallback(img);
+      }
+    });
   }
 
   /* 날짜 입력 공통 가드레일: YYYY-MM-DD만 허용, 범위 밖 값은 절대 비우지 않고 안내만 표시 */
@@ -78,7 +121,7 @@
     });
   }
 
-  /* 2. 비교 페이지 실시간 인터랙티브 계산기 (engine/calculator.py 와 100% 동일 공식) */
+  /* 2. 비교 페이지 실시간 인터랙티브 계산기 (engine/calculator.py 와 동일 공식) */
   function estimateMonthlyElectricity(wattW, dailyHours, daysPerMonth, marginalRate, rules) {
     var elec = rules.electricity_residential_low_voltage;
     var monthlyKwh = round2((wattW * dailyHours * daysPerMonth) / 1000.0);
@@ -130,6 +173,139 @@
     };
   }
 
+  function buildCumSvg(prodA, prodB, ma, mb) {
+    var bothPriced = ma.price_krw !== null && mb.price_krw !== null;
+    var points = bothPriced
+      ? [
+          { label: "초기(0년)", a: ma.price_krw, b: mb.price_krw },
+          { label: "1년차", a: ma.price_krw + ma.annual_running_krw, b: mb.price_krw + mb.annual_running_krw },
+          { label: "2년차", a: ma.price_krw + ma.annual_running_krw * 2, b: mb.price_krw + mb.annual_running_krw * 2 },
+          { label: "3년차", a: ma.price_krw + ma.annual_running_krw * 3, b: mb.price_krw + mb.annual_running_krw * 3 }
+        ]
+      : [
+          { label: "1년차", a: ma.annual_running_krw, b: mb.annual_running_krw },
+          { label: "2년차", a: ma.annual_running_krw * 2, b: mb.annual_running_krw * 2 },
+          { label: "3년차", a: ma.annual_running_krw * 3, b: mb.annual_running_krw * 3 }
+        ];
+    var subtitle = bothPriced
+      ? "초기 기기값 + 연도별 누적 유지비 (원)"
+      : "가격 만료로 1~3년 누적 유지비(전기+필터) 기준 표시";
+
+    var maxVal = 10000;
+    points.forEach(function (pt) {
+      if (pt.a > maxVal) maxVal = pt.a;
+      if (pt.b > maxVal) maxVal = pt.b;
+    });
+    var niceStep = Math.max(10000, Math.ceil(maxVal / 40000) * 10000);
+    var yMax = niceStep * 4;
+
+    var w = 600, h = 290, padL = 58, padR = 22, padT = 54, padB = 42;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+    function yOf(v) { return padT + plotH - (v / yMax) * plotH; }
+
+    var out = [];
+    out.push('<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="1년차에서 3년차 누적 비용 비교 차트" style="width:100%;height:auto;display:block;">');
+    out.push('<circle cx="' + (padL + 6) + '" cy="18" r="5" fill="#2563eb"/>');
+    out.push('<text x="' + (padL + 16) + '" y="22" font-size="11.5" font-weight="700" fill="#0f172a">A ' + escSvg(prodA.type) + ' (' + escSvg(prodA.short_name) + ')</text>');
+    out.push('<circle cx="' + (padL + 275) + '" cy="18" r="5" fill="#f97316"/>');
+    out.push('<text x="' + (padL + 285) + '" y="22" font-size="11.5" font-weight="700" fill="#0f172a">B ' + escSvg(prodB.type) + ' (' + escSvg(prodB.short_name) + ')</text>');
+    out.push('<text x="' + padL + '" y="38" font-size="10.5" fill="#64748b">' + escSvg(subtitle) + '</text>');
+
+    for (var i = 0; i <= 4; i++) {
+      var gv = niceStep * i;
+      var gy = yOf(gv);
+      var lbl = gv === 0 ? "0" : Math.round(gv / 10000) + "만";
+      out.push('<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>');
+      out.push('<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748b">' + lbl + '</text>');
+    }
+
+    var slotW = plotW / points.length;
+    var barW = Math.min(38, slotW * 0.28);
+    var gap = 6;
+    var ptsA = [], ptsB = [], bars = [];
+
+    points.forEach(function (pt, idx) {
+      var cx = padL + slotW * (idx + 0.5);
+      var xa = cx - barW - gap / 2;
+      var xb = cx + gap / 2;
+      var ya = yOf(pt.a);
+      var yb = yOf(pt.b);
+      var ha = Math.max(2, padT + plotH - ya);
+      var hb = Math.max(2, padT + plotH - yb);
+      ptsA.push((xa + barW / 2).toFixed(1) + "," + ya.toFixed(1));
+      ptsB.push((xb + barW / 2).toFixed(1) + "," + yb.toFixed(1));
+
+      bars.push('<rect x="' + xa.toFixed(1) + '" y="' + ya.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + ha.toFixed(1) + '" rx="5" fill="#2563eb" opacity="0.9"/>');
+      bars.push('<rect x="' + xb.toFixed(1) + '" y="' + yb.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hb.toFixed(1) + '" rx="5" fill="#f97316" opacity="0.9"/>');
+      bars.push('<text x="' + (xa + barW / 2).toFixed(1) + '" y="' + Math.max(padT - 4, ya - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">' + fmtManwonShort(pt.a) + '</text>');
+      bars.push('<text x="' + (xb + barW / 2).toFixed(1) + '" y="' + Math.max(padT - 4, yb - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">' + fmtManwonShort(pt.b) + '</text>');
+      bars.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">' + escSvg(pt.label) + '</text>');
+    });
+
+    out.push('<polyline points="' + ptsA.join(" ") + '" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="3 3" opacity="0.55"/>');
+    out.push('<polyline points="' + ptsB.join(" ") + '" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 3" opacity="0.55"/>');
+    out.push(bars.join(""));
+    out.push("</svg>");
+    return out.join("");
+  }
+
+  function buildStackSvg(prodA, prodB, ma, mb) {
+    var bothPriced = ma.price_krw !== null && mb.price_krw !== null;
+    var pa = bothPriced ? ma.price_krw : 0;
+    var pb = bothPriced ? mb.price_krw : 0;
+    var ea = ma.annual_electricity_krw * 3;
+    var eb = mb.annual_electricity_krw * 3;
+    var fa = prodA.annual_filter_krw * 3;
+    var fb = prodB.annual_filter_krw * 3;
+    var ta = pa + ea + fa;
+    var tb = pb + eb + fb;
+    var maxT = Math.max(10000, ta, tb);
+
+    var w = 600, h = 210, barX = 18, barMaxW = 450;
+    var rows = [
+      { title: "A " + prodA.type + " · " + prodA.short_name, p: pa, e: ea, f: fa, t: ta, y: 54 },
+      { title: "B " + prodB.type + " · " + prodB.short_name, p: pb, e: eb, f: fb, t: tb, y: 134 }
+    ];
+
+    var out = [];
+    out.push('<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="3년 총비용 구성 스택 바 차트" style="width:100%;height:auto;display:block;">');
+    out.push('<rect x="18" y="10" width="11" height="11" rx="3" fill="#1e293b"/>');
+    out.push('<text x="34" y="20" font-size="11.5" font-weight="600" fill="#334155">초기 기기값</text>');
+    out.push('<rect x="116" y="10" width="11" height="11" rx="3" fill="#2563eb"/>');
+    out.push('<text x="132" y="20" font-size="11.5" font-weight="600" fill="#334155">3년 전기요금</text>');
+    out.push('<rect x="224" y="10" width="11" height="11" rx="3" fill="#f59e0b"/>');
+    out.push('<text x="240" y="20" font-size="11.5" font-weight="600" fill="#334155">3년 필터·소모품비</text>');
+
+    rows.forEach(function (r) {
+      var wp = (r.p / maxT) * barMaxW;
+      var we = (r.e / maxT) * barMaxW;
+      var wf = (r.f / maxT) * barMaxW;
+      out.push('<text x="' + barX + '" y="' + (r.y - 8) + '" font-size="12.5" font-weight="700" fill="#0f172a">' + escSvg(r.title) + '</text>');
+      out.push('<rect x="' + barX + '" y="' + r.y + '" width="' + barMaxW + '" height="28" rx="7" fill="#f1f5f9"/>');
+      var cur = barX;
+      if (wp > 0) {
+        out.push('<rect x="' + cur.toFixed(1) + '" y="' + r.y + '" width="' + Math.max(2, wp).toFixed(1) + '" height="28" rx="4" fill="#1e293b"/>');
+        cur += wp;
+      }
+      if (we > 0) {
+        out.push('<rect x="' + cur.toFixed(1) + '" y="' + r.y + '" width="' + Math.max(2, we).toFixed(1) + '" height="28" rx="4" fill="#2563eb"/>');
+        cur += we;
+      }
+      if (wf > 0) {
+        out.push('<rect x="' + cur.toFixed(1) + '" y="' + r.y + '" width="' + Math.max(2, wf).toFixed(1) + '" height="28" rx="4" fill="#f59e0b"/>');
+      }
+      out.push('<text x="' + (barX + barMaxW + 10) + '" y="' + (r.y + 19) + '" font-size="13" font-weight="800" fill="#0f172a">' + fmtKrw(r.t) + '</text>');
+      var detail = bothPriced
+        ? "기기 " + fmtKrw(r.p) + " + 전기 " + fmtKrw(r.e) + " + 필터 " + fmtKrw(r.f)
+        : "3년 전기 " + fmtKrw(r.e) + " + 3년 필터 " + fmtKrw(r.f) + " (기기값 만료 숨김)";
+      out.push('<text x="' + barX + '" y="' + (r.y + 45) + '" font-size="11" fill="#64748b">' + escSvg(detail) + '</text>');
+    });
+
+    out.push("</svg>");
+    return out.join("");
+  }
+
   function initCompareCalculator() {
     var payloadEl = document.getElementById("ontocalc-payload");
     if (!payloadEl) return;
@@ -143,6 +319,11 @@
 
     if (!hoursInput || !daysInput || !rateInput) return;
 
+    function setText(id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
     function recalc() {
       var hours = Math.max(1, Math.min(24, parseFloat(hoursInput.value) || 8));
       var days = Math.max(1, Math.min(31, parseInt(daysInput.value, 10) || 30));
@@ -154,11 +335,6 @@
       var ma = calcProductMetrics(payload.prod_a, payload.rules, hours, days, rate);
       var mb = calcProductMetrics(payload.prod_b, payload.rules, hours, days, rate);
 
-      function setText(id, text) {
-        var el = document.getElementById(id);
-        if (el) el.textContent = text;
-      }
-
       setText("a-monthly-kwh", ma.monthly_kwh.toFixed(2) + " kWh");
       setText("b-monthly-kwh", mb.monthly_kwh.toFixed(2) + " kWh");
       setText("a-monthly-elec", fmtKrw(ma.monthly_electricity_krw));
@@ -169,8 +345,18 @@
       setText("b-run-3yr", fmtKrw(mb.running_3yr_krw));
       setText("a-tco-3yr", ma.tco_3yr_krw !== null ? fmtKrw(ma.tco_3yr_krw) : "가격 숨김(만료)");
       setText("b-tco-3yr", mb.tco_3yr_krw !== null ? fmtKrw(mb.tco_3yr_krw) : "가격 숨김(만료)");
+      setText("a-hero-tco", ma.tco_3yr_krw !== null ? fmtKrw(ma.tco_3yr_krw) : fmtKrw(ma.running_3yr_krw) + " (유지비)");
+      setText("b-hero-tco", mb.tco_3yr_krw !== null ? fmtKrw(mb.tco_3yr_krw) : fmtKrw(mb.running_3yr_krw) + " (유지비)");
+
       setText("a-score", ma.ontology_score.toFixed(1) + "점");
       setText("b-score", mb.ontology_score.toFixed(1) + "점");
+      setText("a-hero-score", ma.ontology_score.toFixed(1) + " / 100점");
+      setText("b-hero-score", mb.ontology_score.toFixed(1) + " / 100점");
+
+      var barA = document.getElementById("a-score-bar");
+      var barB = document.getElementById("b-score-bar");
+      if (barA) barA.style.width = Math.max(5, Math.min(100, ma.ontology_score)) + "%";
+      if (barB) barB.style.width = Math.max(5, Math.min(100, mb.ontology_score)) + "%";
 
       var monthlyElecDiff = Math.abs(ma.monthly_electricity_krw - mb.monthly_electricity_krw);
       var run3yrDiff = Math.abs(ma.running_3yr_krw - mb.running_3yr_krw);
@@ -209,6 +395,12 @@
           }
         }
       }
+
+      /* 실시간 SVG 차트 2종 재렌더링 */
+      var cumWrap = document.getElementById("svg-cum-chart");
+      if (cumWrap) cumWrap.innerHTML = buildCumSvg(payload.prod_a, payload.prod_b, ma, mb);
+      var stackWrap = document.getElementById("svg-stack-chart");
+      if (stackWrap) stackWrap.innerHTML = buildStackSvg(payload.prod_a, payload.prod_b, ma, mb);
     }
 
     hoursInput.addEventListener("input", recalc);
@@ -217,7 +409,7 @@
     rateInput.addEventListener("change", recalc);
   }
 
-  /* 3. 전월세 전환 계산기 */
+  /* 3. 전월세 전환 계산기 + 법정 상한 게이지 바 */
   function initJeonseWolseCalculator() {
     var payloadEl = document.getElementById("jw-payload");
     if (!payloadEl) return;
@@ -253,6 +445,28 @@
       document.getElementById("jw-out-monthly").textContent = fmtKrw(monthlyRent);
       document.getElementById("jw-out-annual").textContent = fmtKrw(monthlyRent * 12);
       document.getElementById("jw-out-2yr").textContent = fmtKrw(monthlyRent * 24);
+
+      /* 법정 상한 게이지 바 업데이트 (최대 스케일 10% 또는 적용율+2%) */
+      var scaleMax = Math.max(10.0, legalMax + 2.0, appliedRate + 1.0);
+      var fillPct = Math.max(3, Math.min(100, (appliedRate / scaleMax) * 100));
+      var capPct = Math.max(5, Math.min(98, (legalMax / scaleMax) * 100));
+      var fillEl = document.getElementById("jw-gauge-fill");
+      var capEl = document.getElementById("jw-gauge-cap");
+      var badgeEl = document.getElementById("jw-gauge-badge");
+      if (fillEl) {
+        fillEl.style.width = fillPct.toFixed(1) + "%";
+        fillEl.className = appliedRate > legalMax ? "gauge-fill is-over" : "gauge-fill";
+      }
+      if (capEl) capEl.style.left = capPct.toFixed(1) + "%";
+      if (badgeEl) {
+        if (appliedRate > legalMax) {
+          badgeEl.className = "badge badge-warn";
+          badgeEl.textContent = "법정 상한 +" + (appliedRate - legalMax).toFixed(2) + "%p 초과";
+        } else {
+          badgeEl.className = "badge badge-green";
+          badgeEl.textContent = "법정 상한 이내";
+        }
+      }
 
       var warnBox = document.getElementById("jw-cap-alert");
       if (appliedRate > legalMax) {
@@ -301,6 +515,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    initImageFallbacks();
     initCategoryFilter();
     initCompareCalculator();
     initJeonseWolseCalculator();

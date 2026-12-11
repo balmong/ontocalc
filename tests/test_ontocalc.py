@@ -203,6 +203,7 @@ class TestOntoCalc(unittest.TestCase):
                 self.assertNotIn("link.coupang.com", text)
                 self.assertNotIn("coupa.ng", text)
                 self.assertNotIn('class="ftc-notice"', text)
+                self.assertNotIn('class="sticky-cta-bar"', text)
 
     def test_date_guard_and_no_external_cdn(self) -> None:
         """전역 날짜 입력 규칙(min/max, 범위 밖 미초기화) 및 외부 CDN 0건 검증."""
@@ -250,6 +251,45 @@ class TestOntoCalc(unittest.TestCase):
             passed2, errors2, _ = run_compliance_gate(d_data, d_dist, now_dt=self.ref_stale_now)
             self.assertFalse(passed2)
             self.assertTrue(any("[G2]" in e for e in errors2), msg=errors2)
+
+    def test_image_domain_whitelist_and_site_verification_meta(self) -> None:
+        """G4: coupangcdn.com 이미지만 허용, 비허용 외부 이미지 차단 + 구글/네이버 인증 메타 검증."""
+        with tempfile.TemporaryDirectory() as tmp:
+            d_data, d_dist = self._copy_data(Path(tmp))
+            build_site(d_data, d_dist, now_dt=self.ref_fresh_now)
+
+            # 1) index.html 및 비교 페이지에 쿠팡 이미지와 구글/네이버 인증 메타 정상 렌더링
+            idx_html = (d_dist / "index.html").read_text(encoding="utf-8")
+            self.assertIn(
+                '<meta name="google-site-verification" content="XBjAEtbPLKb8pktXP9uvykSAdaltGRDudEX-MAqrkoY">',
+                idx_html,
+            )
+            self.assertIn(
+                '<meta name="naver-site-verification" content="ec4c532d068598bab890d84b9408404f85526825">',
+                idx_html,
+            )
+            self.assertTrue((d_dist / ".nojekyll").exists())
+
+            inspector = PageInspector()
+            inspector.feed(idx_html)
+            self.assertGreaterEqual(len(inspector.images), 16)
+            for img in inspector.images:
+                self.assertEqual(img["referrerpolicy"], "no-referrer")
+                self.assertEqual(img["loading"], "lazy")
+                self.assertTrue(img["alt"].strip())
+
+            # 2) 허용 도메인 외 외부 이미지 주입 시 G4 차단
+            target_html = d_dist / "compare" / "hum-steam-400-vs-hum-evap-450.html"
+            raw = target_html.read_text(encoding="utf-8")
+            tampered = raw.replace(
+                "</body>",
+                '<img src="https://evil-tracker.example.com/pixel.png" alt="bad" loading="lazy" referrerpolicy="no-referrer"></body>',
+            )
+            target_html.write_text(tampered, encoding="utf-8")
+
+            passed, errors, _ = run_compliance_gate(d_data, d_dist, now_dt=self.ref_fresh_now)
+            self.assertFalse(passed)
+            self.assertTrue(any("[G4]" in e and "evil-tracker.example.com" in e for e in errors), msg=errors)
 
 
 if __name__ == "__main__":

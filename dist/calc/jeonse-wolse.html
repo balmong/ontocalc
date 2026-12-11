@@ -5,35 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>전월세 전환율·월세 부담 실시간 계산기 | OntoCalc &amp; Check</title>
   <meta name="description" content="주택임대차보호법 법정 전환율 상한을 기준으로 전세→월세 및 월세→전세 환산액을 즉시 계산합니다.">
+  <meta name="google-site-verification" content="XBjAEtbPLKb8pktXP9uvykSAdaltGRDudEX-MAqrkoY">
+  <meta name="naver-site-verification" content="ec4c532d068598bab890d84b9408404f85526825">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="../index.html">Onto<span>Calc</span> &amp; Check</a>
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">O</span><span class="brand-text">Onto<span>Calc</span> &amp; Check</span></a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="../index.html">가전 3년 TCO 비교</a>
       <a href="../calc/jeonse-wolse.html">전월세 전환 계산기</a>
-      <a href="../about.html">계산 규칙 안내</a>
+      <a href="../about.html">계산 규칙</a>
       <a href="../disclaimer.html">면책·제휴 고지</a>
     </nav>
   </div>
 </header>
 <main class="container">
 
-<section class="hero">
-  <div class="meta-line"><a href="../index.html">홈</a> &gt; 주거 금융 규칙 계산기</div>
-  <h1>전월세 전환율 · 월세 부담 실시간 계산기</h1>
-  <p>주택임대차보호법 법정 전환율 상한(연 10.0%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 기준으로 전세↔월세 환산 금액과 상한 초과 여부를 투명하게 점검합니다.</p>
-  <div class="badge-row">
-    <span class="badge">규칙 버전: 2026.12.1</span>
-    <span class="badge badge-green">법령 확인일: 2026-12-11</span>
-    <span class="badge">서버 전송 0건 · 브라우저 즉시 연산</span>
+<section class="hero-dark" style="padding:32px 30px 28px;">
+  <div class="breadcrumb" style="color:#94a3b8;"><a href="../index.html" style="color:#94a3b8;">홈</a> &rsaquo; 주거 금융 규칙 계산기</div>
+  <div class="hero-eyebrow">주택임대차보호법 제7조의2 법정 상한 검증</div>
+  <h1 style="font-size:1.78rem;">전월세 전환율 · 월세 부담 <em>실시간 계산기</em></h1>
+  <p class="hero-sub">임대인이 제시한 반전세·월세 전환율이 법정 상한(연 10.0%와 한국은행 기준금리 + 2.0%p 중 낮은 비율)을 넘는지 3초 만에 점검하세요.</p>
+  <div class="badge-row" style="margin-top:0;">
+    <span class="badge" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#e2e8f0;">규칙 v2026.12.1</span>
+    <span class="badge" style="background:rgba(16,185,129,0.2);border-color:rgba(110,231,183,0.35);color:#6ee7b7;">법령 확인일 2026-12-11</span>
+    <span class="badge" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#e2e8f0;">서버 전송 0건 · 브라우저 즉시 연산</span>
   </div>
 </section>
 
 <section class="calc-panel" aria-label="전세에서 월세 전환 계산기">
   <h2>1. 전세 → 반전세·월세 전환 계산</h2>
+  <p class="meta-line">금액을 입력하면 아래 추정 월세와 법정 상한 초과 여부가 실시간으로 계산됩니다.</p>
+
   <div class="control-grid">
     <div class="field">
       <label for="jw-jeonse">기존 전세 보증금 (만원)</label>
@@ -51,8 +56,8 @@
       <span class="field-hint">법정 가산율 +2.0%p 자동 반영</span>
     </div>
     <div class="field">
-      <label for="jw-custom-rate">임대인 제시 전환율 (%, 비워두면 법정 상한 적용)</label>
-      <input type="number" id="jw-custom-rate" min="0.1" max="20" step="0.1" placeholder="예: 5.0">
+      <label for="jw-custom-rate">임대인 제시 전환율 (%)</label>
+      <input type="number" id="jw-custom-rate" min="0.1" max="20" step="0.1" placeholder="비워두면 법정 상한 자동 적용">
       <span class="field-hint">법정 상한 초과 여부 자동 경고</span>
     </div>
     <div class="field">
@@ -62,28 +67,40 @@
     </div>
   </div>
 
-  <div class="kpi-grid">
-    <div class="kpi-box">
-      <div class="kpi-label">법정 전환율 상한 / 적용율</div>
-      <div class="kpi-value"><span id="jw-out-legal-rate">5.00%</span> / <span id="jw-out-applied-rate">5.00%</span></div>
-      <div class="kpi-sub">기준금리 + 2.0%p 캡</div>
+  <!-- 토스풍 대형 결과 숫자 + 법정 상한 게이지 바 -->
+  <div class="toss-result-hero">
+    <div>
+      <div class="toss-big-label">매월 추정 월세</div>
+      <div class="toss-big-num" id="jw-out-monthly">833,333원</div>
+      <div class="toss-sub-row">
+        <span>연간 누적 <strong id="jw-out-annual">9,999,996원</strong></span>
+        <span>2년(24개월) 누적 <strong id="jw-out-2yr">19,999,992원</strong></span>
+      </div>
     </div>
-    <div class="kpi-box">
-      <div class="kpi-label">추정 월세</div>
-      <div class="kpi-value" id="jw-out-monthly">833,333원</div>
-      <div class="kpi-sub">연간 <span id="jw-out-annual">9,999,996원</span></div>
-    </div>
-    <div class="kpi-box">
-      <div class="kpi-label">2년 계약 누적 월세</div>
-      <div class="kpi-value" id="jw-out-2yr">19,999,992원</div>
-      <div class="kpi-sub">24개월 단순 합산</div>
+    <div class="gauge-box">
+      <div class="gauge-head">
+        <span>전환율 법정 상한 게이지</span>
+        <span class="badge badge-green" id="jw-gauge-badge">법정 상한 이내</span>
+      </div>
+      <div class="meta-line">법정 상한 <strong id="jw-out-legal-rate">5.00%</strong> · 현재 적용 <strong id="jw-out-applied-rate">5.00%</strong></div>
+      <div class="gauge-track" aria-label="법정 상한 대비 적용 전환율 게이지">
+        <div class="gauge-fill" id="jw-gauge-fill" style="width:50%;"></div>
+        <div class="gauge-cap-marker" id="jw-gauge-cap" style="left:50%;" title="법정 전환율 상한선"></div>
+      </div>
+      <div class="gauge-scale">
+        <span>0%</span>
+        <span>법정 상한선 (검은 눈금)</span>
+        <span>10%+</span>
+      </div>
     </div>
   </div>
+
   <div id="jw-cap-alert" class="alert-box alert-green">적용 전환율(5.00%)이 법정 상한(5.00%) 범위 이내입니다.</div>
 </section>
 
 <section class="calc-panel" aria-label="월세에서 전세 환산 계산기">
   <h2>2. 월세 → 전세 보증금 역산</h2>
+  <p class="meta-line">현재 월세를 전세 보증금으로 환산해 전세대출 이자와 직접 비교해 보세요.</p>
   <div class="control-grid">
     <div class="field">
       <label for="rev-deposit">현재 보증금 (만원)</label>
@@ -110,8 +127,8 @@
       <div class="kpi-sub">현재 보증금 + 환산 보증금</div>
     </div>
     <div class="kpi-box">
-      <div class="kpi-label">활용 팁</div>
-      <div class="kpi-value" style="font-size:1rem;">전세대출 금리와 비교</div>
+      <div class="kpi-label">의사결정 가이드</div>
+      <div class="kpi-value" style="font-size:1.05rem;">전세대출 금리와 대조</div>
       <div class="kpi-sub">전환율 &gt; 대출금리면 전세가 유리한 경향</div>
     </div>
   </div>
@@ -125,7 +142,7 @@
       <label for="waitlist-note">관심 비교 항목 메모</label>
       <input type="text" id="waitlist-note" placeholder="예: 2년 반전세 vs 버팀목 대출 비교">
     </div>
-    <div class="field" style="justify-content:flex-end;">
+    <div class="field" style="justify-content:flex-end;background:transparent;border:none;padding:0;">
       <button type="submit" class="btn">출시 대기 관심 등록</button>
     </div>
   </form>
@@ -145,7 +162,7 @@
   <div class="footer-inner">
     <div>
       <strong>OntoCalc &amp; Check</strong> · OntoCalc &amp; Check 운영팀<br>
-      외부 추적 스크립트·광고 CDN 없이 공개 규칙만으로 브라우저에서 계산합니다.
+      외부 추적 스크립트·광고 CDN 없이 공개 한전 요금·법령 규칙만으로 브라우저에서 즉시 계산합니다.
     </div>
     <div class="footer-links">
       <a href="../about.html">소개</a>
