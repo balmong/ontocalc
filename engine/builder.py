@@ -3894,6 +3894,14 @@ def build_site(
     (dist_dir / "assets" / "style.css").write_text(build_css(), encoding="utf-8")
     (dist_dir / "assets" / "calc.js").write_text(build_js(), encoding="utf-8")
 
+    # 블로그·SNS 대표 비교 차트 PNG 영구 호스팅 복사
+    cards_src = ROOT_DIR / "seed-posts" / "images"
+    if cards_src.exists():
+        cards_dst = dist_dir / "assets" / "cards"
+        cards_dst.mkdir(parents=True, exist_ok=True)
+        for img_path in sorted(cards_src.glob("card_*.png")):
+            shutil.copy2(img_path, cards_dst / img_path.name)
+
     # 동일 카테고리 1:1 조합 생성
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for p in products:
